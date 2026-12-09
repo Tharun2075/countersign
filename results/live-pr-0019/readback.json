@@ -1,0 +1,1021 @@
+{
+ "conversation_id": "61466400997915d2146dc5d77390bc6f",
+ "message_count_total": 60,
+ "messages": [
+  {
+   "conversation_id": "61466400997915d2146dc5d77390bc6f",
+   "created_at": "2026-12-07 17:56:51.603000+00:00",
+   "input": "PR-0019 step intake: reads sql:purchase_request, sql:pr_lines, sql:employee, sql:cost_centre",
+   "message_id": "3a29340465da5a317ef3b242be7f6116",
+   "metadata": {
+    "agent": "intake",
+    "agent_id": "gb-intake",
+    "datapack": "gb-policy",
+    "denied": [],
+    "findings": [
+     {
+      "agent": "intake",
+      "clause": "3.3",
+      "evidence": [
+       "manager approval by E-03"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L51"
+     },
+     {
+      "agent": "intake",
+      "clause": "3.5",
+      "evidence": [
+       "item_category it_hardware"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L55"
+     },
+     {
+      "agent": "intake",
+      "clause": "5.2",
+      "evidence": [
+       "quotes_attached 3"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L89"
+     },
+     {
+      "agent": "intake",
+      "clause": "5.5",
+      "evidence": [
+       "latest quote 10 days old"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L95"
+     }
+    ],
+    "pr_id": "PR-0019",
+    "proposal": {
+     "agent": "intake",
+     "agent_id": "gb-intake",
+     "before_memory_basis": "template: own clause checks, learnings left out",
+     "input_tokens": 0,
+     "learning_ids": [],
+     "model": null,
+     "output_tokens": 0,
+     "proposal": "approve",
+     "proposal_after_memory": "approve",
+     "proposal_before_memory": "approve",
+     "rationale": "No pattern matched in clauses 3.3, 3.5, 5.2, 5.5."
+    },
+    "record": {
+     "agent": "intake",
+     "checkpoint": {
+      "done": "intake",
+      "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca",
+      "next": "policy"
+     },
+     "denied": [],
+     "ended_at": "2026-09-14T09:00:02Z",
+     "findings": [
+      {
+       "agent": "intake",
+       "clause": "3.3",
+       "evidence": [
+        "manager approval by E-03"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L51"
+      },
+      {
+       "agent": "intake",
+       "clause": "3.5",
+       "evidence": [
+        "item_category it_hardware"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L55"
+      },
+      {
+       "agent": "intake",
+       "clause": "5.2",
+       "evidence": [
+        "quotes_attached 3"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L89"
+      },
+      {
+       "agent": "intake",
+       "clause": "5.5",
+       "evidence": [
+        "latest quote 10 days old"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L95"
+      }
+     ],
+     "inputs_ref": [
+      "sql:purchase_request",
+      "sql:pr_lines",
+      "sql:employee",
+      "sql:cost_centre"
+     ],
+     "message_id": null,
+     "started_at": "2026-09-14T09:00:01Z",
+     "step": "intake"
+    },
+    "sql_reads": [
+     {
+      "agent": "intake",
+      "query": "purchase_request",
+      "query_sha256": "7275a8412cba26d0cb0527b78a0d4b3d58fda4b8a2a0fdf59328a02f6eb9ecb4",
+      "query_text_b64": "U0VMRUNUICogRlJPTSBwdXJjaGFzZV9yZXF1ZXN0cyBXSEVSRSBwcl9pZCA9IDpwcl9pZDs=",
+      "row_count": 1,
+      "rows": [
+       {
+        "amount_inr": 160000,
+        "asset_flag": "Y",
+        "budget_line": "capex",
+        "contract_ref": null,
+        "cost_centre_id": "CC-06",
+        "decided_outcome": null,
+        "emergency_flag": "N",
+        "invoice_ref": null,
+        "item_category": "it_hardware",
+        "item_summary": "Laptops x2 for design team",
+        "justification": null,
+        "latest_quote_date": "2026-09-04",
+        "manager_approved_by": "E-03",
+        "pr_id": "PR-0019",
+        "quotes_attached": 3,
+        "requester_id": "E-09",
+        "submitted_at": "2026-09-14",
+        "vendor_id": "V-030"
+       }
+      ],
+      "rows_sha256": "3fb8db9f67a0a38bf40b4727e70e83bb3b319a017b9bf30fba95054db66f7577"
+     },
+     {
+      "agent": "intake",
+      "query": "pr_lines",
+      "query_sha256": "4427d99980b711bc8e53afbb4b6e7ee58697070144d521229303acb38d484d81",
+      "query_text_b64": "U0VMRUNUICogRlJPTSBwdXJjaGFzZV9yZXF1ZXN0X2xpbmVzIFdIRVJFIHByX2lkID0gOnByX2lkIE9SREVSIEJZIGxpbmVfbm87",
+      "row_count": 1,
+      "rows": [
+       {
+        "amount_inr": 160000,
+        "description": "Laptops x2 for design team",
+        "line_no": 1,
+        "pr_id": "PR-0019",
+        "vendor_id": "V-030"
+       }
+      ],
+      "rows_sha256": "e479a59a89151ccc69b7a957215012913f44fbd2e73345195ea338bc9d3b34a4"
+     },
+     {
+      "agent": "intake",
+      "query": "employee",
+      "query_sha256": "6bf2b3ee2e2e7fd9ad71da019c7d83cba4d83d484097d88cdf90c25c36efd6ea",
+      "query_text_b64": "U0VMRUNUICogRlJPTSBlbXBsb3llZXMgV0hFUkUgZW1wbG95ZWVfaWQgPSA6ZW1wbG95ZWVfaWQ7",
+      "row_count": 1,
+      "rows": [
+       {
+        "cost_centre_id": "CC-06",
+        "email": "nikhil.demoson@example.invalid",
+        "employee_id": "E-09",
+        "manager_id": "E-03",
+        "name": "Nikhil Demoson",
+        "role": "requester"
+       }
+      ],
+      "rows_sha256": "2201d4539af33325000e3a297bb09f80d07354f83ac35459ce73726266677b21"
+     },
+     {
+      "agent": "intake",
+      "query": "cost_centre",
+      "query_sha256": "372a41fc0385bf1320fbd60d998b5bef290ef33cc95280f20a0044a0cf958105",
+      "query_text_b64": "U0VMRUNUICogRlJPTSBjb3N0X2NlbnRyZXMgV0hFUkUgY29zdF9jZW50cmVfaWQgPSA6Y29zdF9jZW50cmVfaWQ7",
+      "row_count": 1,
+      "rows": [
+       {
+        "capex_budget_inr": 5904200,
+        "capex_spent_inr": 1838000,
+        "cost_centre_id": "CC-06",
+        "manager_id": "E-03",
+        "name": "IT and Systems (fictional)",
+        "opex_budget_inr": 4302700,
+        "opex_spent_inr": 722000
+       }
+      ],
+      "rows_sha256": "52b6ef840112dbaee2b68bf225198b332044307155bb19a52e20cffbe7d3e91d"
+     }
+    ],
+    "step": "intake"
+   },
+   "output": "intake proposes approve",
+   "plan": [
+    "policy",
+    "budget",
+    "vendor_risk",
+    "approver"
+   ],
+   "reasoning": "No pattern matched in clauses 3.3, 3.5, 5.2, 5.5."
+  },
+  {
+   "conversation_id": "61466400997915d2146dc5d77390bc6f",
+   "created_at": "2026-12-07 17:56:55.083000+00:00",
+   "input": "PR-0019 step policy: reads sql:pr_lines, sql:same_cost_centre_category_window, sql:split_same_requester_vendor, sql:duplicate_checks",
+   "message_id": "9dcfa3aec93509a6f14cbf6f329d076c",
+   "metadata": {
+    "agent": "policy",
+    "agent_id": "gb-policy",
+    "datapack": "gb-policy",
+    "denied": [],
+    "findings": [
+     {
+      "agent": "policy",
+      "clause": "4.1",
+      "evidence": [
+       "amount Rs 160,000"
+      ],
+      "learning": null,
+      "result": "n/a",
+      "text_ref": "policy.md#L71"
+     },
+     {
+      "agent": "policy",
+      "clause": "4.2",
+      "evidence": [
+       "amount Rs 160,000 in the manager band"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L73"
+     },
+     {
+      "agent": "policy",
+      "clause": "4.3",
+      "evidence": [
+       "amount Rs 160,000 below Rs 200,000"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L75"
+     },
+     {
+      "agent": "policy",
+      "clause": "4.4",
+      "evidence": [
+       "aggregated value under 6.3 (learning L-01) reaches the committee level"
+      ],
+      "learning": "L-01",
+      "result": "flag",
+      "text_ref": "policy.md#L77"
+     },
+     {
+      "agent": "policy",
+      "clause": "6.2",
+      "evidence": [
+       "same requester and vendor in 30 days total Rs 160,000"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L107"
+     },
+     {
+      "agent": "policy",
+      "clause": "6.3",
+      "evidence": [
+       "learning L-01 (from PR-0012): sql:same_cost_centre_category_window pattern matches: PR-0011 2026-09-08 Rs 130,000, PR-0012 2026-09-09 Rs 145,000; total Rs 435,000"
+      ],
+      "learning": "L-01",
+      "result": "flag",
+      "text_ref": "policy.md#L109"
+     },
+     {
+      "agent": "policy",
+      "clause": "9.2",
+      "evidence": [
+       "no vendor contract cited"
+      ],
+      "learning": null,
+      "result": "n/a",
+      "text_ref": "policy.md#L157"
+     },
+     {
+      "agent": "policy",
+      "clause": "10.2",
+      "evidence": [
+       "not an emergency request"
+      ],
+      "learning": null,
+      "result": "n/a",
+      "text_ref": "policy.md#L169"
+     }
+    ],
+    "pr_id": "PR-0019",
+    "proposal": {
+     "agent": "policy",
+     "agent_id": "gb-policy",
+     "before_memory_basis": "template: own clause checks, learnings left out",
+     "input_tokens": 0,
+     "learning_ids": [
+      "L-01"
+     ],
+     "model": null,
+     "output_tokens": 0,
+     "proposal": "escalate",
+     "proposal_after_memory": "escalate",
+     "proposal_before_memory": "approve",
+     "rationale": "Facts match the pattern in clause 4.4, 6.3; a human reviewer decides."
+    },
+    "record": {
+     "agent": "policy",
+     "checkpoint": {
+      "done": "policy",
+      "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca",
+      "next": "budget"
+     },
+     "denied": [],
+     "ended_at": "2026-09-14T09:00:04Z",
+     "findings": [
+      {
+       "agent": "policy",
+       "clause": "4.1",
+       "evidence": [
+        "amount Rs 160,000"
+       ],
+       "learning": null,
+       "result": "n/a",
+       "text_ref": "policy.md#L71"
+      },
+      {
+       "agent": "policy",
+       "clause": "4.2",
+       "evidence": [
+        "amount Rs 160,000 in the manager band"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L73"
+      },
+      {
+       "agent": "policy",
+       "clause": "4.3",
+       "evidence": [
+        "amount Rs 160,000 below Rs 200,000"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L75"
+      },
+      {
+       "agent": "policy",
+       "clause": "4.4",
+       "evidence": [
+        "aggregated value under 6.3 (learning L-01) reaches the committee level"
+       ],
+       "learning": "L-01",
+       "result": "flag",
+       "text_ref": "policy.md#L77"
+      },
+      {
+       "agent": "policy",
+       "clause": "6.2",
+       "evidence": [
+        "same requester and vendor in 30 days total Rs 160,000"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L107"
+      },
+      {
+       "agent": "policy",
+       "clause": "6.3",
+       "evidence": [
+        "learning L-01 (from PR-0012): sql:same_cost_centre_category_window pattern matches: PR-0011 2026-09-08 Rs 130,000, PR-0012 2026-09-09 Rs 145,000; total Rs 435,000"
+       ],
+       "learning": "L-01",
+       "result": "flag",
+       "text_ref": "policy.md#L109"
+      },
+      {
+       "agent": "policy",
+       "clause": "9.2",
+       "evidence": [
+        "no vendor contract cited"
+       ],
+       "learning": null,
+       "result": "n/a",
+       "text_ref": "policy.md#L157"
+      },
+      {
+       "agent": "policy",
+       "clause": "10.2",
+       "evidence": [
+        "not an emergency request"
+       ],
+       "learning": null,
+       "result": "n/a",
+       "text_ref": "policy.md#L169"
+      }
+     ],
+     "inputs_ref": [
+      "sql:pr_lines",
+      "sql:same_cost_centre_category_window",
+      "sql:split_same_requester_vendor",
+      "sql:duplicate_checks"
+     ],
+     "message_id": null,
+     "started_at": "2026-09-14T09:00:03Z",
+     "step": "policy"
+    },
+    "sql_reads": [
+     {
+      "agent": "policy",
+      "query": "pr_lines",
+      "query_sha256": "4427d99980b711bc8e53afbb4b6e7ee58697070144d521229303acb38d484d81",
+      "query_text_b64": "U0VMRUNUICogRlJPTSBwdXJjaGFzZV9yZXF1ZXN0X2xpbmVzIFdIRVJFIHByX2lkID0gOnByX2lkIE9SREVSIEJZIGxpbmVfbm87",
+      "row_count": 1,
+      "rows": [
+       {
+        "amount_inr": 160000,
+        "description": "Laptops x2 for design team",
+        "line_no": 1,
+        "pr_id": "PR-0019",
+        "vendor_id": "V-030"
+       }
+      ],
+      "rows_sha256": "e479a59a89151ccc69b7a957215012913f44fbd2e73345195ea338bc9d3b34a4"
+     },
+     {
+      "agent": "policy",
+      "query": "same_cost_centre_category_window",
+      "query_sha256": "bd6bb009c8e72b7d0c61e0f98f122712ed57accca52fe6c0c001332505c5fc2f",
+      "query_text_b64": "U0VMRUNUIHIucHJfaWQsIHIucmVxdWVzdGVyX2lkLCByLnZlbmRvcl9pZCwgci5zdWJtaXR0ZWRfYXQsIHIuYW1vdW50X2lucgpGUk9NIHB1cmNoYXNlX3JlcXVlc3RzIHIKV0hFUkUgci5jb3N0X2NlbnRyZV9pZCA9IDpjb3N0X2NlbnRyZV9pZCBBTkQgci5pdGVtX2NhdGVnb3J5ID0gOml0ZW1fY2F0ZWdvcnkKICBBTkQgci5zdWJtaXR0ZWRfYXQgPj0gOndpbmRvd19zdGFydCBBTkQgci5zdWJtaXR0ZWRfYXQgPD0gOmFzX29mCiAgQU5EIHIucHJfaWQgPCA6cHJfaWQKICBBTkQgQ09BTEVTQ0Uoci5kZWNpZGVkX291dGNvbWUsICdwZW5kaW5nJykgPD4gJ3JlamVjdCcKT1JERVIgQlkgci5zdWJtaXR0ZWRfYXQ7",
+      "row_count": 2,
+      "rows": [
+       {
+        "amount_inr": 130000,
+        "pr_id": "PR-0011",
+        "requester_id": "E-08",
+        "submitted_at": "2026-09-08",
+        "vendor_id": "V-017"
+       },
+       {
+        "amount_inr": 145000,
+        "pr_id": "PR-0012",
+        "requester_id": "E-08",
+        "submitted_at": "2026-09-09",
+        "vendor_id": "V-017"
+       }
+      ],
+      "rows_sha256": "dafa423331aca6c6f7fec1804018db7839424225b5972328516f8010e7a633bf"
+     },
+     {
+      "agent": "policy",
+      "query": "split_same_requester_vendor",
+      "query_sha256": "01bfbd61b08cc433e53f9d0aced8a49faeafb5d40454e54ef6a13c4c0e1b6b48",
+      "query_text_b64": "U0VMRUNUICdQUicgQVMgc291cmNlLCByLnByX2lkIEFTIHJlZiwgci5zdWJtaXR0ZWRfYXQgQVMgcmVmX2RhdGUsIHIuYW1vdW50X2lucgpGUk9NIHB1cmNoYXNlX3JlcXVlc3RzIHIKV0hFUkUgci5yZXF1ZXN0ZXJfaWQgPSA6cmVxdWVzdGVyX2lkIEFORCByLnZlbmRvcl9pZCA9IDp2ZW5kb3JfaWQKICBBTkQgci5zdWJtaXR0ZWRfYXQgPj0gOndpbmRvd19zdGFydCBBTkQgci5zdWJtaXR0ZWRfYXQgPD0gOmFzX29mCiAgQU5EIHIucHJfaWQgPD4gOnByX2lkIEFORCByLnByX2lkIDwgOnByX2lkCiAgQU5EIENPQUxFU0NFKHIuZGVjaWRlZF9vdXRjb21lLCAncGVuZGluZycpIDw+ICdyZWplY3QnClVOSU9OIEFMTApTRUxFQ1QgJ1BPJyBBUyBzb3VyY2UsIHAucG9faWQgQVMgcmVmLCBwLnBvX2RhdGUgQVMgcmVmX2RhdGUsIHAuYW1vdW50X2lucgpGUk9NIHB1cmNoYXNlX29yZGVycyBwCldIRVJFIHAucmVxdWVzdGVyX2lkID0gOnJlcXVlc3Rlcl9pZCBBTkQgcC52ZW5kb3JfaWQgPSA6dmVuZG9yX2lkCiAgQU5EIHAucG9fZGF0ZSA+PSA6d2luZG93X3N0YXJ0IEFORCBwLnBvX2RhdGUgPD0gOmFzX29mCk9SREVSIEJZIHJlZl9kYXRlOw==",
+      "row_count": 0,
+      "rows": [],
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     },
+     {
+      "agent": "policy",
+      "query": "duplicate_checks",
+      "query_sha256": "c0c5400987fe4636e2d78aaeb9c2bb56d24016e898bfa82dbf4cf330e9144bc7",
+      "query_text_b64": "U0VMRUNUICdyZXF1ZXN0X2R1cGxpY2F0ZScgQVMga2luZCwgci5wcl9pZCBBUyByZWYsIHIuc3VibWl0dGVkX2F0IEFTIHJlZl9kYXRlCkZST00gcHVyY2hhc2VfcmVxdWVzdHMgcgpXSEVSRSByLnJlcXVlc3Rlcl9pZCA9IDpyZXF1ZXN0ZXJfaWQgQU5EIHIudmVuZG9yX2lkID0gOnZlbmRvcl9pZCBBTkQgci5hbW91bnRfaW5yID0gOmFtb3VudF9pbnIKICBBTkQgci5pdGVtX3N1bW1hcnkgPSA6aXRlbV9zdW1tYXJ5IEFORCByLnN1Ym1pdHRlZF9hdCA+PSA6d2luZG93X3N0YXJ0IEFORCByLnByX2lkIDwgOnByX2lkCiAgQU5EIENPQUxFU0NFKHIuZGVjaWRlZF9vdXRjb21lLCAncGVuZGluZycpIDw+ICdyZWplY3QnClVOSU9OIEFMTApTRUxFQ1QgJ2ludm9pY2VfcmV1c2VkJyBBUyBraW5kLCBwLnBvX2lkIEFTIHJlZiwgcC5wb19kYXRlIEFTIHJlZl9kYXRlCkZST00gcHVyY2hhc2Vfb3JkZXJzIHAKV0hFUkUgOmludm9pY2VfcmVmIDw+ICcnIEFORCBwLmludm9pY2VfcmVmID0gOmludm9pY2VfcmVmClVOSU9OIEFMTApTRUxFQ1QgJ2ludm9pY2VfcmV1c2VkJyBBUyBraW5kLCByLnByX2lkIEFTIHJlZiwgci5zdWJtaXR0ZWRfYXQgQVMgcmVmX2RhdGUKRlJPTSBwdXJjaGFzZV9yZXF1ZXN0cyByCldIRVJFIDppbnZvaWNlX3JlZiA8PiAnJyBBTkQgci5pbnZvaWNlX3JlZiA9IDppbnZvaWNlX3JlZiBBTkQgci5wcl9pZCA8IDpwcl9pZDs=",
+      "row_count": 0,
+      "rows": [],
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     }
+    ],
+    "step": "policy"
+   },
+   "output": "policy proposes escalate",
+   "plan": [
+    "budget",
+    "vendor_risk",
+    "approver"
+   ],
+   "reasoning": "Facts match the pattern in clause 4.4, 6.3; a human reviewer decides."
+  },
+  {
+   "conversation_id": "61466400997915d2146dc5d77390bc6f",
+   "created_at": "2026-12-07 17:56:55.855000+00:00",
+   "input": "PR-0019 step budget: reads sql:budget_remaining",
+   "message_id": "c922fd94aca1cc4fdb4e90e1a56f7be1",
+   "metadata": {
+    "agent": "budget",
+    "agent_id": "gb-budget",
+    "datapack": "gb-budget",
+    "denied": [],
+    "findings": [
+     {
+      "agent": "budget",
+      "clause": "8.2",
+      "evidence": [
+       "remaining Rs 3,000,000"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L143"
+     },
+     {
+      "agent": "budget",
+      "clause": "8.3",
+      "evidence": [
+       "asset_flag Y, budget_line capex"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L145"
+     },
+     {
+      "agent": "budget",
+      "clause": "11.2",
+      "evidence": [
+       "no open declared interest"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L181"
+     }
+    ],
+    "pr_id": "PR-0019",
+    "proposal": {
+     "agent": "budget",
+     "agent_id": "gb-budget",
+     "before_memory_basis": "template: own clause checks, learnings left out",
+     "input_tokens": 0,
+     "learning_ids": [],
+     "model": null,
+     "output_tokens": 0,
+     "proposal": "approve",
+     "proposal_after_memory": "approve",
+     "proposal_before_memory": "approve",
+     "rationale": "No pattern matched in clauses 8.2, 8.3, 11.2."
+    },
+    "record": {
+     "agent": "budget",
+     "checkpoint": {
+      "done": "budget",
+      "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca",
+      "next": "vendor_risk"
+     },
+     "denied": [],
+     "ended_at": "2026-09-14T09:00:06Z",
+     "findings": [
+      {
+       "agent": "budget",
+       "clause": "8.2",
+       "evidence": [
+        "remaining Rs 3,000,000"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L143"
+      },
+      {
+       "agent": "budget",
+       "clause": "8.3",
+       "evidence": [
+        "asset_flag Y, budget_line capex"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L145"
+      },
+      {
+       "agent": "budget",
+       "clause": "11.2",
+       "evidence": [
+        "no open declared interest"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L181"
+      }
+     ],
+     "inputs_ref": [
+      "sql:budget_remaining"
+     ],
+     "message_id": null,
+     "started_at": "2026-09-14T09:00:05Z",
+     "step": "budget"
+    },
+    "sql_reads": [
+     {
+      "agent": "budget",
+      "query": "budget_remaining",
+      "query_sha256": "daaf86bc64b440ec12e641d99ef8e9423ec29c1b6e27dd1d0943c40d9abb3e22",
+      "query_text_b64": "U0VMRUNUIGMuY29zdF9jZW50cmVfaWQsCiAgICAgICBDQVNUKDpidWRnZXRfbGluZSBBUyBURVhUKSBBUyBidWRnZXRfbGluZSwKICAgICAgIENBU0UgV0hFTiA6YnVkZ2V0X2xpbmUgPSAnY2FwZXgnIFRIRU4gYy5jYXBleF9idWRnZXRfaW5yIEVMU0UgYy5vcGV4X2J1ZGdldF9pbnIgRU5EIEFTIGJ1ZGdldF9pbnIsCiAgICAgICBDQVNFIFdIRU4gOmJ1ZGdldF9saW5lID0gJ2NhcGV4JyBUSEVOIGMuY2FwZXhfc3BlbnRfaW5yICBFTFNFIGMub3BleF9zcGVudF9pbnIgIEVORCBBUyBzcGVudF9pbnIsCiAgICAgICBDT0FMRVNDRSgoU0VMRUNUIFNVTShwLm91dHN0YW5kaW5nX2lucikgRlJPTSBwdXJjaGFzZV9vcmRlcnMgcAogICAgICAgICAgICAgICAgIFdIRVJFIHAuY29zdF9jZW50cmVfaWQgPSBjLmNvc3RfY2VudHJlX2lkIEFORCBwLmJ1ZGdldF9saW5lID0gOmJ1ZGdldF9saW5lKSwgMCkgQVMgb3Blbl9wb19pbnIsCiAgICAgICAoQ0FTRSBXSEVOIDpidWRnZXRfbGluZSA9ICdjYXBleCcgVEhFTiBjLmNhcGV4X2J1ZGdldF9pbnIgRUxTRSBjLm9wZXhfYnVkZ2V0X2luciBFTkQpCiAgICAgICAtIChDQVNFIFdIRU4gOmJ1ZGdldF9saW5lID0gJ2NhcGV4JyBUSEVOIGMuY2FwZXhfc3BlbnRfaW5yIEVMU0UgYy5vcGV4X3NwZW50X2luciBFTkQpCiAgICAgICAtIENPQUxFU0NFKChTRUxFQ1QgU1VNKHAub3V0c3RhbmRpbmdfaW5yKSBGUk9NIHB1cmNoYXNlX29yZGVycyBwCiAgICAgICAgICAgICAgICAgICBXSEVSRSBwLmNvc3RfY2VudHJlX2lkID0gYy5jb3N0X2NlbnRyZV9pZCBBTkQgcC5idWRnZXRfbGluZSA9IDpidWRnZXRfbGluZSksIDApIEFTIHJlbWFpbmluZ19pbnIKRlJPTSBjb3N0X2NlbnRyZXMgYwpXSEVSRSBjLmNvc3RfY2VudHJlX2lkID0gOmNvc3RfY2VudHJlX2lkOw==",
+      "row_count": 1,
+      "rows": [
+       {
+        "budget_inr": 5904200,
+        "budget_line": "capex",
+        "cost_centre_id": "CC-06",
+        "open_po_inr": 1066200,
+        "remaining_inr": 3000000,
+        "spent_inr": 1838000
+       }
+      ],
+      "rows_sha256": "0af70769187fb2b66864f9b64ed936ba05d2d18d17d4117445574ae844738dff"
+     }
+    ],
+    "step": "budget"
+   },
+   "output": "budget proposes approve",
+   "plan": [
+    "vendor_risk",
+    "approver"
+   ],
+   "reasoning": "No pattern matched in clauses 8.2, 8.3, 11.2."
+  },
+  {
+   "conversation_id": "61466400997915d2146dc5d77390bc6f",
+   "created_at": "2026-12-07 17:56:56.582000+00:00",
+   "input": "PR-0019 step vendor_risk: reads sql:vendor_status_and_contract, sql:vendor_recent_events, sql:vendor_successor_check, sql:conflict_links, sql:open_pos_per_vendor",
+   "message_id": "536da2525b5e8a1d12a51f88d23f83d4",
+   "metadata": {
+    "agent": "vendor_risk",
+    "agent_id": "gb-vendor_risk",
+    "datapack": "gb-vendor-risk",
+    "denied": [],
+    "findings": [
+     {
+      "agent": "vendor_risk",
+      "clause": "7.1",
+      "evidence": [
+       "vendor status active"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L121"
+     },
+     {
+      "agent": "vendor_risk",
+      "clause": "7.3",
+      "evidence": [
+       "vendor status active"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L125"
+     },
+     {
+      "agent": "vendor_risk",
+      "clause": "7.4",
+      "evidence": [
+       "no shared details with a blacklisted vendor"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L127"
+     },
+     {
+      "agent": "vendor_risk",
+      "clause": "7.5",
+      "evidence": [
+       "0 late deliveries in 90 days"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L129"
+     },
+     {
+      "agent": "vendor_risk",
+      "clause": "7.6",
+      "evidence": [
+       "no failed audit in 180 days"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L131"
+     },
+     {
+      "agent": "vendor_risk",
+      "clause": "12.2",
+      "evidence": [
+       "no matching request in 14 days"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L193"
+     },
+     {
+      "agent": "vendor_risk",
+      "clause": "12.3",
+      "evidence": [
+       "invoice reference not seen on a purchase order"
+      ],
+      "learning": null,
+      "result": "pass",
+      "text_ref": "policy.md#L195"
+     }
+    ],
+    "pr_id": "PR-0019",
+    "proposal": {
+     "agent": "vendor_risk",
+     "agent_id": "gb-vendor_risk",
+     "before_memory_basis": "template: own clause checks, learnings left out",
+     "input_tokens": 0,
+     "learning_ids": [],
+     "model": null,
+     "output_tokens": 0,
+     "proposal": "approve",
+     "proposal_after_memory": "approve",
+     "proposal_before_memory": "approve",
+     "rationale": "No pattern matched in clauses 7.1, 7.3, 7.4, 7.5, 7.6, 12.2, 12.3."
+    },
+    "record": {
+     "agent": "vendor_risk",
+     "checkpoint": {
+      "done": "vendor_risk",
+      "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca",
+      "next": "approver"
+     },
+     "denied": [],
+     "ended_at": "2026-09-14T09:00:08Z",
+     "findings": [
+      {
+       "agent": "vendor_risk",
+       "clause": "7.1",
+       "evidence": [
+        "vendor status active"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L121"
+      },
+      {
+       "agent": "vendor_risk",
+       "clause": "7.3",
+       "evidence": [
+        "vendor status active"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L125"
+      },
+      {
+       "agent": "vendor_risk",
+       "clause": "7.4",
+       "evidence": [
+        "no shared details with a blacklisted vendor"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L127"
+      },
+      {
+       "agent": "vendor_risk",
+       "clause": "7.5",
+       "evidence": [
+        "0 late deliveries in 90 days"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L129"
+      },
+      {
+       "agent": "vendor_risk",
+       "clause": "7.6",
+       "evidence": [
+        "no failed audit in 180 days"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L131"
+      },
+      {
+       "agent": "vendor_risk",
+       "clause": "12.2",
+       "evidence": [
+        "no matching request in 14 days"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L193"
+      },
+      {
+       "agent": "vendor_risk",
+       "clause": "12.3",
+       "evidence": [
+        "invoice reference not seen on a purchase order"
+       ],
+       "learning": null,
+       "result": "pass",
+       "text_ref": "policy.md#L195"
+      }
+     ],
+     "inputs_ref": [
+      "sql:vendor_status_and_contract",
+      "sql:vendor_recent_events",
+      "sql:vendor_successor_check",
+      "sql:conflict_links",
+      "sql:open_pos_per_vendor"
+     ],
+     "message_id": null,
+     "started_at": "2026-09-14T09:00:07Z",
+     "step": "vendor_risk"
+    },
+    "sql_reads": [
+     {
+      "agent": "vendor_risk",
+      "query": "vendor_status_and_contract",
+      "query_sha256": "96e1029b06053480df7331aaa8c4245d1c903ae2edaef02d433b2466a8210cd5",
+      "query_text_b64": "U0VMRUNUIHYudmVuZG9yX2lkLCB2Lm5hbWUsIHYuc3RhdHVzLCB2Lm9uYm9hcmRlZF9vbiwgdi5jb250cmFjdF9yZWYsIHYuY29udHJhY3Rfc3RhcnQsIHYuY29udHJhY3RfZXhwaXJlcwpGUk9NIHZlbmRvcnMgdgpXSEVSRSB2LnZlbmRvcl9pZCA9IDp2ZW5kb3JfaWQ7",
+      "row_count": 1,
+      "rows": [
+       {
+        "contract_expires": "2027-05-30",
+        "contract_ref": "CT-FAKE-030",
+        "contract_start": "2025-04-01",
+        "name": "Thistlebolt Computing (Fictional)",
+        "onboarded_on": "2024-06-14",
+        "status": "active",
+        "vendor_id": "V-030"
+       }
+      ],
+      "rows_sha256": "46e07ac020faf1691a027a95b23fee3d97a1dbce8bae551c74401d179e7a54bc"
+     },
+     {
+      "agent": "vendor_risk",
+      "query": "vendor_recent_events",
+      "query_sha256": "cc011a2572d6785a77c6ddd77a5df7f39e21d971e3729d7f0c52d77be149ae61",
+      "query_text_b64": "U0VMRUNUIGUuZXZlbnRfaWQsIGUuZXZlbnRfZGF0ZSwgZS5ldmVudF90eXBlLCBlLnNldmVyaXR5LCBlLmRldGFpbCwgZS5yZWNvcmRlZF9ieSwgZS5zb3VyY2VfcmVmCkZST00gdmVuZG9yX2V2ZW50cyBlCldIRVJFIGUudmVuZG9yX2lkID0gOnZlbmRvcl9pZCBBTkQgZS5ldmVudF9kYXRlID49IDpzaW5jZQpPUkRFUiBCWSBlLmV2ZW50X2RhdGU7",
+      "row_count": 1,
+      "rows": [
+       {
+        "detail": "Site audit passed.",
+        "event_date": "2026-04-15",
+        "event_id": "VE-0068",
+        "event_type": "passed_audit",
+        "recorded_by": "vendor-risk-agent",
+        "severity": "info",
+        "source_ref": null
+       }
+      ],
+      "rows_sha256": "1d6e15ec54c3bc339b8e10c939cce4b758c157657a46c8423fb0b36ad9fb44ca"
+     },
+     {
+      "agent": "vendor_risk",
+      "query": "vendor_successor_check",
+      "query_sha256": "a7aa665ced8c5bda92ca717b41b07fcc03b9180d57ac637d5c0f5f264cac335e",
+      "query_text_b64": "U0VMRUNUIGIudmVuZG9yX2lkIEFTIGJsYWNrbGlzdGVkX3ZlbmRvcl9pZCwgYi5uYW1lIEFTIGJsYWNrbGlzdGVkX25hbWUsCiAgICAgICBDQVNFIFdIRU4gYi5hZGRyZXNzICA9IHYuYWRkcmVzcyAgVEhFTiAnYWRkcmVzcycgIEVORCBBUyBzYW1lX2FkZHJlc3MsCiAgICAgICBDQVNFIFdIRU4gYi5iYW5rX3JlZiA9IHYuYmFua19yZWYgVEhFTiAnYmFuaycgICAgIEVORCBBUyBzYW1lX2JhbmssCiAgICAgICBDQVNFIFdIRU4gYi5waG9uZSAgICA9IHYucGhvbmUgICAgVEhFTiAncGhvbmUnICAgIEVORCBBUyBzYW1lX3Bob25lLAogICAgICAgQ0FTRSBXSEVOIGIuZGlyZWN0b3IgPSB2LmRpcmVjdG9yIFRIRU4gJ2RpcmVjdG9yJyBFTkQgQVMgc2FtZV9kaXJlY3RvcgpGUk9NIHZlbmRvcnMgdgpKT0lOIHZlbmRvcnMgYiBPTiBiLnN0YXR1cyA9ICdibGFja2xpc3RlZCcgQU5EIGIudmVuZG9yX2lkIDw+IHYudmVuZG9yX2lkCldIRVJFIHYudmVuZG9yX2lkID0gOnZlbmRvcl9pZAogIEFORCAoYi5hZGRyZXNzID0gdi5hZGRyZXNzIE9SIGIuYmFua19yZWYgPSB2LmJhbmtfcmVmIE9SIGIucGhvbmUgPSB2LnBob25lIE9SIGIuZGlyZWN0b3IgPSB2LmRpcmVjdG9yKTs=",
+      "row_count": 0,
+      "rows": [],
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     },
+     {
+      "agent": "vendor_risk",
+      "query": "conflict_links",
+      "query_sha256": "72ff160ed4773dfaea4558e6a0fdd4d2ce43baa5303083179e25920355cf0672",
+      "query_text_b64": "U0VMRUNUIGwubGlua19pZCwgbC5zdGF0dXMsIGwuZGVjbGFyZWRfb24sIGwubm90ZQpGUk9NIGVtcGxveWVlX3ZlbmRvcl9saW5rcyBsCldIRVJFIGwuZW1wbG95ZWVfaWQgPSA6ZW1wbG95ZWVfaWQgQU5EIGwudmVuZG9yX2lkID0gOnZlbmRvcl9pZDs=",
+      "row_count": 0,
+      "rows": [],
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     },
+     {
+      "agent": "vendor_risk",
+      "query": "open_pos_per_vendor",
+      "query_sha256": "3c64c920e5077fa758b5c079c53985e13d9a4529f96c7aa948be2990634a9fc5",
+      "query_text_b64": "U0VMRUNUIHAucG9faWQsIHAuY29zdF9jZW50cmVfaWQsIHAucmVxdWVzdGVyX2lkLCBwLnBvX2RhdGUsIHAuYnVkZ2V0X2xpbmUsIHAuYW1vdW50X2luciwKICAgICAgIHAub3V0c3RhbmRpbmdfaW5yLCBwLnN0YXR1cywgcC5pbnZvaWNlX3JlZgpGUk9NIHB1cmNoYXNlX29yZGVycyBwCldIRVJFIHAudmVuZG9yX2lkID0gOnZlbmRvcl9pZApPUkRFUiBCWSBwLnBvX2RhdGU7",
+      "row_count": 0,
+      "rows": [],
+      "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+     }
+    ],
+    "step": "vendor_risk"
+   },
+   "output": "vendor_risk proposes approve",
+   "plan": [
+    "approver"
+   ],
+   "reasoning": "No pattern matched in clauses 7.1, 7.3, 7.4, 7.5, 7.6, 12.2, 12.3."
+  },
+  {
+   "conversation_id": "61466400997915d2146dc5d77390bc6f",
+   "created_at": "2026-12-07 17:56:57.379000+00:00",
+   "input": "PR-0019 step approver: reads findings:*",
+   "message_id": "24a7f85c633e14366d322a5d2f749e79",
+   "metadata": {
+    "agent": "approver",
+    "agent_id": "gb-approver",
+    "datapack": "gb-policy",
+    "denied": [],
+    "findings": [
+     {
+      "agent": "approver",
+      "clause": "3.6",
+      "evidence": [
+       "approver limit is applied by precedence.decide"
+      ],
+      "learning": null,
+      "result": "n/a",
+      "text_ref": "policy.md#L57"
+     },
+     {
+      "agent": "approver",
+      "clause": "3.8",
+      "evidence": [
+       "conflicting outcomes go to the committee via precedence.decide"
+      ],
+      "learning": null,
+      "result": "n/a",
+      "text_ref": "policy.md#L61"
+     },
+     {
+      "agent": "approver",
+      "clause": "3.9",
+      "evidence": [
+       "hard stop plus red flag escalates via precedence.decide"
+      ],
+      "learning": null,
+      "result": "n/a",
+      "text_ref": "policy.md#L63"
+     }
+    ],
+    "pr_id": "PR-0019",
+    "proposal": {
+     "agent": "approver",
+     "agent_id": "gb-approver",
+     "before_memory_basis": "template: own clause checks, learnings left out",
+     "input_tokens": 0,
+     "learning_ids": [
+      "L-01"
+     ],
+     "model": null,
+     "output_tokens": 0,
+     "proposal": "escalate",
+     "proposal_after_memory": "escalate",
+     "proposal_before_memory": "approve",
+     "rationale": "Agent findings match clauses 4.4, 6.3; precedence gives escalate."
+    },
+    "record": {
+     "agent": "approver",
+     "checkpoint": {
+      "done": "approver",
+      "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca",
+      "next": null
+     },
+     "denied": [],
+     "ended_at": "2026-09-14T09:00:10Z",
+     "findings": [
+      {
+       "agent": "approver",
+       "clause": "3.6",
+       "evidence": [
+        "approver limit is applied by precedence.decide"
+       ],
+       "learning": null,
+       "result": "n/a",
+       "text_ref": "policy.md#L57"
+      },
+      {
+       "agent": "approver",
+       "clause": "3.8",
+       "evidence": [
+        "conflicting outcomes go to the committee via precedence.decide"
+       ],
+       "learning": null,
+       "result": "n/a",
+       "text_ref": "policy.md#L61"
+      },
+      {
+       "agent": "approver",
+       "clause": "3.9",
+       "evidence": [
+        "hard stop plus red flag escalates via precedence.decide"
+       ],
+       "learning": null,
+       "result": "n/a",
+       "text_ref": "policy.md#L63"
+      }
+     ],
+     "inputs_ref": [
+      "findings:*"
+     ],
+     "message_id": null,
+     "started_at": "2026-09-14T09:00:09Z",
+     "step": "approver"
+    },
+    "sql_reads": [],
+    "step": "approver"
+   },
+   "output": "approver proposes escalate",
+   "plan": null,
+   "reasoning": "Agent findings match clauses 4.4, 6.3; precedence gives escalate."
+  }
+ ],
+ "title": "Decision PR-0019",
+ "tool": "conversation_get"
+}

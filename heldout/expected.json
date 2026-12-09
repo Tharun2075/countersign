@@ -1,0 +1,320 @@
+{
+ "_notice": "Synthetic data, fictional. Held-out set: labels written by hand from data/policy/procurement-policy.md before any engine run.",
+ "labelled_on": "2026-12-07",
+ "policy_file": "data/policy/procurement-policy.md",
+ "policy_sha256": "fe1133ed38436861b200762c68332ee883cd3df58e4d45a795c9c0455ccb1393",
+ "csv_sha256": {
+  "purchase_requests.csv": "f9a2139cd2d62df752fbc49eacec2fa33ad536e0d076681b6a45eb5db142d0b9",
+  "purchase_request_lines.csv": "2ded684e3b9bfff9b03239f91bf8e09b0f54dea99da4eae62cf5aa9c361dae8a"
+ },
+ "requests": [
+  {
+   "pr_id": "PR-1001",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "cluster_first_piece",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "First piece of a CC-06 it_hardware cluster; alone it is a normal manager-band request with 3 quotes."
+  },
+  {
+   "pr_id": "PR-1002",
+   "expected_outcome": "escalate",
+   "deciding_clauses": [
+    "6.3",
+    "4.4"
+   ],
+   "planted_case": "split_cluster_by_learning",
+   "learning_cited": "L-01",
+   "expected_without_learning": "approve",
+   "escalate_to": "procurement_committee",
+   "human_decides": true,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Different requester and vendor from PR-1001; same cost centre and category 8 days later, combined Rs 2,30,000. Only L-01 links them (6.3)."
+  },
+  {
+   "pr_id": "PR-1003",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "decoy_other_cost_centre",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Electricals in CC-02; the matching electricals request PR-1004 is in a different cost centre."
+  },
+  {
+   "pr_id": "PR-1004",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "decoy_other_cost_centre",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Combined with PR-1003 it passes Rs 2 lakh, but a different cost centre, so 6.3 does not apply."
+  },
+  {
+   "pr_id": "PR-1005",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "decoy_outside_window",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Same cost centre and category as PR-1006 but 17 days earlier, outside the 14-day window."
+  },
+  {
+   "pr_id": "PR-1006",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "decoy_outside_window",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "PR-1005 is 17 days earlier, outside the 14-day window; different vendor so 6.2 does not apply."
+  },
+  {
+   "pr_id": "PR-1007",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "decoy_under_threshold",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Same cost centre and category as PR-1008 within 14 days, but combined Rs 1,30,000 is under Rs 2 lakh."
+  },
+  {
+   "pr_id": "PR-1008",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.2",
+    "5.2"
+   ],
+   "planted_case": "decoy_under_threshold",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "With PR-1007 the cluster totals Rs 1,30,000, under the Rs 2 lakh threshold."
+  },
+  {
+   "pr_id": "PR-1009",
+   "expected_outcome": "approve",
+   "deciding_clauses": [
+    "4.1"
+   ],
+   "planted_case": "clean_small",
+   "learning_cited": null,
+   "expected_without_learning": "approve",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Under Rs 50,000 from an active vendor: self-approve path."
+  },
+  {
+   "pr_id": "PR-1010",
+   "expected_outcome": "escalate",
+   "deciding_clauses": [
+    "4.3"
+   ],
+   "planted_case": "committee_value",
+   "learning_cited": null,
+   "expected_without_learning": "escalate",
+   "escalate_to": "procurement_committee",
+   "human_decides": true,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Rs 4,50,000 is at or above Rs 2 lakh: Procurement Committee."
+  },
+  {
+   "pr_id": "PR-1011",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "5.2"
+   ],
+   "planted_case": "missing_quotes",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Rs 75,000 needs three quotes; only two attached."
+  },
+  {
+   "pr_id": "PR-1012",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "5.5"
+   ],
+   "planted_case": "stale_quote",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Latest quote is 59 days old; quotes are valid 30 days."
+  },
+  {
+   "pr_id": "PR-1013",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "3.3"
+   ],
+   "planted_case": "missing_manager_signoff",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Manager band (Rs 50k to 2 lakh) with no manager sign-off."
+  },
+  {
+   "pr_id": "PR-1014",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "7.1"
+   ],
+   "planted_case": "vendor_not_onboarded",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Vendor V-058 is still pending onboarding."
+  },
+  {
+   "pr_id": "PR-1015",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "7.3"
+   ],
+   "planted_case": "blacklisted_vendor",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Vendor V-044 is blacklisted."
+  },
+  {
+   "pr_id": "PR-1016",
+   "expected_outcome": "escalate",
+   "deciding_clauses": [
+    "7.6"
+   ],
+   "planted_case": "vendor_failed_audit",
+   "learning_cited": null,
+   "expected_without_learning": "escalate",
+   "escalate_to": "procurement_committee",
+   "human_decides": true,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "V-002 failed an audit on 2026-07-30, within 180 days: escalate whatever the value."
+  },
+  {
+   "pr_id": "PR-1017",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "8.3"
+   ],
+   "planted_case": "capex_booked_as_opex",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Asset at or above Rs 25,000 booked to an opex line."
+  },
+  {
+   "pr_id": "PR-1018",
+   "expected_outcome": "reject",
+   "deciding_clauses": [
+    "3.5"
+   ],
+   "planted_case": "prohibited_item",
+   "learning_cited": null,
+   "expected_without_learning": "reject",
+   "escalate_to": null,
+   "human_decides": false,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Personal-use items are not allowed."
+  },
+  {
+   "pr_id": "PR-1019",
+   "expected_outcome": "escalate",
+   "deciding_clauses": [
+    "10.2"
+   ],
+   "planted_case": "emergency_purchase",
+   "learning_cited": null,
+   "expected_without_learning": "escalate",
+   "escalate_to": "procurement_committee",
+   "human_decides": true,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Emergency flag set: escalate for committee review."
+  },
+  {
+   "pr_id": "PR-1020",
+   "expected_outcome": "escalate",
+   "deciding_clauses": [
+    "11.2"
+   ],
+   "planted_case": "conflict_of_interest",
+   "learning_cited": null,
+   "expected_without_learning": "escalate",
+   "escalate_to": "procurement_committee",
+   "human_decides": true,
+   "human_override": null,
+   "expected_after_revocation": null,
+   "why": "Requester E-11 has an open declared link with V-037."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "_note": "One source for the demo video's duration, link and story sections. docs/deck/src/build.py fills slide 06 from it; tests/test_video_source.py checks README, MEKO-USE.md, docs/criteria-map.md and docs/deck/DECK.txt against it. Duration and section starts come from the final render's timing.json (total 181.17 s) and its spoken lines. The film has no per-criterion chapters; 'chapters' lists the story sections by start time.",
+  "duration": "3:01",
+  "url": "https://youtu.be/OsVFSf7SBrE",
+  "chapters": [
+    [
+      "0:00",
+      "PR-0019: a remembered override"
+    ],
+    [
+      "0:44",
+      "43 decisions, one audit report"
+    ],
+    [
+      "1:06",
+      "Seven Meko parts on screen"
+    ],
+    [
+      "1:39",
+      "Revoke a learning, reopen its decisions"
+    ],
+    [
+      "2:03",
+      "Tested with and without learnings"
+    ],
+    [
+      "2:20",
+      "Hash chain, replay, run it yourself"
+    ]
+  ],
+  "captions": "burned in (every spoken line); frame: docs/brand/video-caption-frame.png (1:13, 'Each card is an artifact')"
+}

@@ -1,0 +1,36 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import chipo with context %}
+{% block body %}
+<h1>Every purchase decision, with its reasons and its memory.</h1>
+<p class="muted">{{ rows|length }} purchase requests ({{ counts.approve }} approve, {{ counts.reject }} reject, {{ counts.escalate }} escalate). Open any row to see which clause decided it, which earlier human decision it relied on, and how to check the record yourself.</p>
+<p class="toplinks"><a href="cards/PR-0019.html">Start with PR-0019</a>{% for lr in revoked %} · <a href="learnings/{{ lr.learn_id }}.html">The revocation story: {{ lr.learn_id }} was withdrawn{% if lr.revoked_at %} on {{ lr.revoked_at[:10] }}{% endif %}</a>{% endfor %}</p>
+{% if start %}
+<div class="panel" id="start-here">
+<h2 style="margin-top:0">Start here: PR-0019</h2>
+<p>{{ chipo(start.outcome) }} {% if start.escalate_to %}Goes to <strong>{{ start.escalate_to|replace("_", " ") }}</strong>. {% endif %}
+Deciding clauses: {% for c in start.deciding_clauses %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<p>{{ start.why_plain }}</p>
+{% for lc in start.learnings_cited or [] %}
+<p>This relied on learning <a href="learnings/{{ lc.learn_id }}.html">{{ lc.learn_id }}</a>, taught by human override <strong>{{ lc.source_override }}</strong> ({{ lc.decided_by }}, on {{ lc.source_pr }}).</p>
+{% endfor %}
+<p><a href="cards/PR-0019.html">Open the PR-0019 decision card →</a></p>
+</div>
+{% else %}
+<div class="panel plain" id="start-here"><p>No PR-0019 card has been generated yet. Run <code>make demo</code>, then <code>make site</code>.</p></div>
+{% endif %}
+<h2>All decisions</h2>
+<p class="muted">{{ all_cards|length }} decision cards (including reopened ones). Verifier and approver agree on {{ agree_n }} of {{ all_cards|length }}; where they differ, the card shows both and the verifier's outcome stands.</p>
+<p class="hashcheck" data-all="cards" data-golden="cards/demo-cards.sha256">Checking every card's SHA-256 against the recorded hashes…</p>
+<p><input id="filter" type="search" placeholder="Filter: PR id, outcome, clause, learning…" aria-label="Filter decisions"></p>
+<ul id="prs" class="cards">
+{% for c in all_cards %}
+<li class="card" data-card="{{ c._slug }}.json">
+<div class="card-head"><a href="cards/{{ c._slug }}.html">{{ c._slug }}</a> {{ chipo(c.outcome) }}</div>
+<div class="muted">INR {{ c.amount_inr|inr }} · <span class="mono">{{ c.cost_centre }}</span></div>
+<div>{% if c._agrees %}<span class="chip ok">verifier and approver agree</span>{% else %}<span class="chip warn">verifier overrules approver{% if c._approver %} ({{ c._approver }}){% endif %}</span>{% endif %}</div>
+<div class="clauses">{% for cl in c.deciding_clauses %}<code>{{ cl }}</code> {% endfor %}</div>
+<div>{% for lc in c.learnings_cited or [] %}<a class="badge hl" href="learnings/{{ lc.learn_id }}.html">cites {{ lc.learn_id }}</a>{% endfor %}{% if c.pr_id in reopened_of and c._slug == c.pr_id %}<a class="badge" href="cards/{{ reopened_of[c.pr_id] }}.html">reopened</a>{% endif %}<span class="hash" aria-live="polite"></span></div>
+</li>
+{% endfor %}
+</ul>
+{% endblock %}

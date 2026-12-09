@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Per-run stop-loss for every live/record Meko run.
+
+    tools/quota-run --max-turns N --max-searches M -- <cmd ...>
+
+Counts the ledger rows before the run and passes GB_RUN_LEDGER_START, GB_RUN_MAX_TURNS and
+GB_RUN_MAX_SEARCHES to <cmd>; countersign/meko/quota.py refuses the call that would pass a cap, before
+the transport sends it. Prints the ledger delta after the run. Never retries.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+def _ledger() -> Path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from countersign import config
+    return Path(config.quota_path(os.environ))
+
+
+def _rows(p: Path) -> list[dict]:
+    return [json.loads(l) for l in p.read_text().splitlines() if l.strip()] if p.exists() else []
+
+
+def _sum(rows: list[dict]) -> dict:
+    t = {"turns": 0, "searches": 0, "mem": 0, "datapacks": 0}
+    for r in rows:
+        for k, v in r.get("cost", {}).items():
+            t[k] = t.get(k, 0) + int(v)
+    return t
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--" not in argv:
+        print("quota-run: no command. Fix: tools/quota-run --max-turns N --max-searches M -- <cmd>", file=sys.stderr)
+        return 2
+    i = argv.index("--")
+    ap = argparse.ArgumentParser(prog="quota-run")
+    ap.add_argument("--max-turns", type=int, required=True)
+    ap.add_argument("--max-searches", type=int, required=True)
+    a = ap.parse_args(argv[:i])
+    cmd = argv[i + 1:]
+    if not cmd or a.max_turns < 0 or a.max_searches < 0:
+        print("quota-run: empty command or negative cap. Fix: give caps >= 0 and a command after --", file=sys.stderr)
+        return 2
+    led = _ledger()
+    if not led.is_absolute() or not led.exists():
+        print(f"quota-run: ledger {led} is relative or missing. Fix: export GB_QUOTA_FILE=<absolute shared ledger>",
+              file=sys.stderr)
+        return 2
+    before = _rows(led)
+    env = dict(os.environ, GB_QUOTA_FILE=str(led), GB_RUN_LEDGER_START=str(len(before)),
+               GB_RUN_MAX_TURNS=str(a.max_turns), GB_RUN_MAX_SEARCHES=str(a.max_searches))
+    print(f"quota-run: ledger {len(before)} rows; caps turns={a.max_turns} searches={a.max_searches}", flush=True)
+    rc = subprocess.call(cmd, env=env)
+    after = _rows(led)
+    d = _sum(after[len(before):])
+    print(f"quota-run: rc={rc} ledger {len(before)}->{len(after)} rows; this run turns={d['turns']} "
+          f"searches={d['searches']} mem={d['mem']} datapacks={d['datapacks']}")
+    if d["turns"] > a.max_turns or d["searches"] > a.max_searches:
+        print("quota-run: CAP EXCEEDED. Fix: stop all live runs and check countersign/meko/quota.py run_cap", file=sys.stderr)
+        return 3
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

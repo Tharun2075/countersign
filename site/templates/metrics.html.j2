@@ -1,0 +1,10 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h1>Metrics</h1>
+{% if chart %}<div class="chart">{{ chart|safe }}</div>{% else %}<p class="muted">The benchmark has not been run. Run <code>make bench</code>.</p>{% endif %}
+{% if summary %}
+<h2>Summary</h2>
+<pre>{{ summary|tojson(indent=2) }}</pre>
+{% endif %}
+<p class="muted">Figures here are measured on synthetic data in this repository, with the method stated in METRICS.md.</p>
+{% endblock %}

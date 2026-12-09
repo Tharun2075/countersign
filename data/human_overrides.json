@@ -1,0 +1,91 @@
+{
+  "_notice": "Synthetic data, fictional, generated for a demo",
+  "committee": "Procurement Committee (human, fictional)",
+  "overrides": [
+    {
+      "override_id": "OV-01",
+      "pr_id": "PR-0012",
+      "decided_on": "2026-09-09",
+      "human": "Rohan Testwell (committee member, fictional)",
+      "decision": "reject_as_split_purchase",
+      "reason": "PR-0011 and PR-0012 are one laptop purchase split to stay under Rs 2 lakh. Resubmit as one request.",
+      "creates_learning": "L-01"
+    },
+    {
+      "override_id": "OV-02",
+      "pr_id": "PR-0026",
+      "decided_on": "2026-09-20",
+      "human": "Kavya Samplekar (committee member, fictional)",
+      "decision": "approve",
+      "reason": "Late deliveries by V-033 are fine: one-off port disruption, not a trend.",
+      "creates_learning": "L-02"
+    }
+  ],
+  "learnings": [
+    {
+      "learning_id": "L-01",
+      "source_pr": "PR-0012",
+      "author": "Rohan Testwell (committee member, fictional)",
+      "created_on": "2026-09-09",
+      "expires_on": "2027-03-08",
+      "status": "active",
+      "clause": "6.3",
+      "scope": "Same cost centre, same item category, within 14 days, across different requesters or vendors: purchases that together reach Rs 2,00,000 are one purchase.",
+      "rule": {
+        "type": "cluster",
+        "window_days": 14,
+        "threshold_inr": 200000
+      },
+      "valid": true
+    },
+    {
+      "learning_id": "L-02",
+      "source_pr": "PR-0026",
+      "author": "Kavya Samplekar (committee member, fictional)",
+      "created_on": "2026-09-20",
+      "expires_on": "2027-03-19",
+      "status": "revoked",
+      "clause": "7.5",
+      "scope": "Vendor V-033: late deliveries are fine; do not escalate under clause 7.5.",
+      "rule": {
+        "type": "vendor_exempt",
+        "vendor_id": "V-033",
+        "exempts_clause": "7.5"
+      },
+      "valid": false,
+      "revoked_on": "2026-10-06",
+      "revoked_by": "Procurement Committee (human, fictional)",
+      "revocation_reason": "New evidence after the batch: two more late deliveries and a quality complaint show a trend, not a one-off.",
+      "new_evidence_events": [
+        {
+          "event_date": "2026-09-27",
+          "event_type": "late_delivery",
+          "vendor_id": "V-033",
+          "detail": "Consignment 11 days late."
+        },
+        {
+          "event_date": "2026-10-02",
+          "event_type": "late_delivery",
+          "vendor_id": "V-033",
+          "detail": "Consignment 6 days late."
+        },
+        {
+          "event_date": "2026-10-04",
+          "event_type": "quality_complaint",
+          "vendor_id": "V-033",
+          "detail": "Damaged cold-chain goods on arrival."
+        }
+      ]
+    }
+  ],
+  "revocation_blast_radius": {
+    "learning_id": "L-02",
+    "decisions_that_cited_it": [
+      "PR-0029",
+      "PR-0034",
+      "PR-0038"
+    ],
+    "source_override_request": "PR-0026",
+    "note": "These three approvals are re-opened for human review after revocation. Expected re-run outcome without L-02: escalate under clause 7.5."
+  }
+}

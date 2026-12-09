@@ -1,0 +1,155 @@
+{
+ "label": "software timing, not a user study",
+ "mode": "MEKO_MODE=fake GB_LLM=off (one fresh demo run)",
+ "questions": 24,
+ "reps": 10,
+ "correct": 24,
+ "median_of_medians_ms": 0.089,
+ "max_p95_ms": 58.783,
+ "rows": [
+  {
+   "question": "What was decided on PR-0001, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.081,
+   "p95_ms": 0.318
+  },
+  {
+   "question": "What was decided on PR-0003, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.08,
+   "p95_ms": 0.129
+  },
+  {
+   "question": "What was decided on PR-0005, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.097,
+   "p95_ms": 0.195
+  },
+  {
+   "question": "What was decided on PR-0007, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.093,
+   "p95_ms": 0.097
+  },
+  {
+   "question": "What was decided on PR-0009, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.09,
+   "p95_ms": 0.101
+  },
+  {
+   "question": "What was decided on PR-0011, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.09,
+   "p95_ms": 0.092
+  },
+  {
+   "question": "What was decided on PR-0013, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.089,
+   "p95_ms": 0.124
+  },
+  {
+   "question": "What was decided on PR-0015, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.08,
+   "p95_ms": 0.087
+  },
+  {
+   "question": "What was decided on PR-0017, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.08,
+   "p95_ms": 0.086
+  },
+  {
+   "question": "What was decided on PR-0019, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.081,
+   "p95_ms": 0.093
+  },
+  {
+   "question": "What was decided on PR-0021, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.079,
+   "p95_ms": 0.086
+  },
+  {
+   "question": "What was decided on PR-0023, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.078,
+   "p95_ms": 0.085
+  },
+  {
+   "question": "What was decided on PR-0025, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.081,
+   "p95_ms": 0.088
+  },
+  {
+   "question": "What was decided on PR-0027, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.08,
+   "p95_ms": 0.086
+  },
+  {
+   "question": "What was decided on PR-0029, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.087,
+   "p95_ms": 0.13
+  },
+  {
+   "question": "What was decided on PR-0031, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.079,
+   "p95_ms": 0.108
+  },
+  {
+   "question": "What was decided on PR-0033, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.089,
+   "p95_ms": 0.1
+  },
+  {
+   "question": "What was decided on PR-0035, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.089,
+   "p95_ms": 0.098
+  },
+  {
+   "question": "What was decided on PR-0037, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.092,
+   "p95_ms": 0.169
+  },
+  {
+   "question": "What was decided on PR-0039, under which clauses, and who decides next?",
+   "correct": true,
+   "median_ms": 0.099,
+   "p95_ms": 0.142
+  },
+  {
+   "question": "Which decisions cited learning L-01?",
+   "correct": true,
+   "median_ms": 4.315,
+   "p95_ms": 4.594
+  },
+  {
+   "question": "Where did the L-01 rule used on PR-0019 come from?",
+   "correct": true,
+   "median_ms": 0.099,
+   "p95_ms": 0.11
+  },
+  {
+   "question": "Which decisions were reopened when L-02 was revoked?",
+   "correct": true,
+   "median_ms": 0.385,
+   "p95_ms": 0.538
+  },
+  {
+   "question": "Is the audit chain intact (countersign verify)?",
+   "correct": true,
+   "median_ms": 57.025,
+   "p95_ms": 58.783
+  }
+ ]
+}

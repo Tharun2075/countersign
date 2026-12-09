@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Countersign</title>
+<link rel="stylesheet" href="{{ root }}assets/tokens.css">
+<link rel="stylesheet" href="{{ root }}assets/site.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="{{ root }}index.html"><img src="{{ root }}assets/logo-final.svg" alt="" width="32" height="32">Countersign</a>
+<nav><a href="{{ root }}index.html">Decisions</a><a href="{{ root }}learnings/L-01.html">Learnings</a><a href="{{ root }}audit.html">Audit</a><a href="{{ root }}metrics.html">Metrics</a></nav>
+</div></header>
+<p class="banner" role="note">{{ banner }}</p>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer>All data is fictional and labelled synthetic. This viewer is static: no login, no external requests. It makes no compliance claim.</footer>
+<script src="{{ root }}assets/site.js"></script>
+</body>
+</html>

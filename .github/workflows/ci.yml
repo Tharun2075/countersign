@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # No secrets: fake and replay modes need no Meko key and no LLM key.
+    env:
+      GB_LLM: replay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: make setup
+      - name: Tests (fake Meko, no LLM)
+        run: MEKO_MODE=fake GB_LLM=off make test
+      - name: MEKO-USE refs hold the named calls (strict)
+        run: python3 tools/meko_use_check.py --strict
+      - name: Replay demo and judge checks, network blocked
+        # A fresh network namespace has only loopback, so any outbound call fails the run.
+        run: |
+          sudo unshare --net -- sudo -E -u "$USER" env "PATH=$PATH" MEKO_MODE=replay GB_LLM=replay \
+            sh -c 'python3 -c "import socket; socket.create_connection((\"1.1.1.1\", 443), 2)" 2>/dev/null && { echo "network not blocked"; exit 1; }; make judge'
+      - name: Verify the hash chain, every card hash and the secret scan
+        run: make verify
+      - name: Secret scan (AWS key ids, presigned signatures, Meko/Anthropic tokens)
+        run: bash tools/secret_grep.sh
+      - name: Brand check (site, README logo, deck, video frames use only BRAND.lock tokens)
+        run: python3 tools/brand_check.py --all out/site

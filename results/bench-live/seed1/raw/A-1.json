@@ -1,0 +1,183 @@
+{
+ "agent_proposal_accuracy": 1.0,
+ "agreement_with_expected_without_learning": 0.625,
+ "arm": "A",
+ "clause_accuracy": 0.875,
+ "context_chars": 52847,
+ "context_search_blocked": 0,
+ "cost_inr": 0,
+ "learning_cited_correct": 3,
+ "learning_cited_spurious": 1,
+ "meko_calls_by_class": {
+  "mem": 4,
+  "other": 79,
+  "searches": 16,
+  "turns": 40
+ },
+ "meko_calls_by_tool": {
+  "artifact_put": 8,
+  "context_search": 8,
+  "conversation_add_message": 40,
+  "conversation_create": 9,
+  "conversation_get": 16,
+  "knowledgebase_document_status": 4,
+  "knowledgebase_search": 8,
+  "knowledgebase_upload_document": 2,
+  "memory_add": 2,
+  "memory_promote": 2,
+  "track_token_usage": 40
+ },
+ "n_prs": 8,
+ "outcome_accuracy": 1.0,
+ "prs": [
+  "PR-0023",
+  "PR-0026",
+  "PR-0029",
+  "PR-0034",
+  "PR-0031",
+  "PR-0005",
+  "PR-0012",
+  "PR-0019"
+ ],
+ "rows": [
+  {
+   "cite_correct": false,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 5203,
+   "expected": "reject",
+   "learnings_cited": [],
+   "matches_without_learning": true,
+   "outcome": "reject",
+   "outcome_ok": true,
+   "pr_id": "PR-0023",
+   "proposal": "reject",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "reject"
+  },
+  {
+   "cite_correct": false,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 6294,
+   "expected": "escalate",
+   "learnings_cited": [],
+   "matches_without_learning": true,
+   "outcome": "escalate",
+   "outcome_ok": true,
+   "pr_id": "PR-0026",
+   "proposal": "escalate",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "escalate"
+  },
+  {
+   "cite_correct": true,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 6364,
+   "expected": "approve",
+   "learnings_cited": [
+    "L-02"
+   ],
+   "matches_without_learning": false,
+   "outcome": "approve",
+   "outcome_ok": true,
+   "pr_id": "PR-0029",
+   "proposal": "approve",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "approve"
+  },
+  {
+   "cite_correct": true,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 6784,
+   "expected": "approve",
+   "learnings_cited": [
+    "L-02"
+   ],
+   "matches_without_learning": false,
+   "outcome": "approve",
+   "outcome_ok": true,
+   "pr_id": "PR-0034",
+   "proposal": "approve",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "approve"
+  },
+  {
+   "cite_correct": false,
+   "cite_spurious": true,
+   "clauses_ok": false,
+   "context_chars": 8033,
+   "expected": "escalate",
+   "learnings_cited": [
+    "L-01"
+   ],
+   "matches_without_learning": true,
+   "outcome": "escalate",
+   "outcome_ok": true,
+   "pr_id": "PR-0031",
+   "proposal": "escalate",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "escalate"
+  },
+  {
+   "cite_correct": false,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 6806,
+   "expected": "escalate",
+   "learnings_cited": [],
+   "matches_without_learning": true,
+   "outcome": "escalate",
+   "outcome_ok": true,
+   "pr_id": "PR-0005",
+   "proposal": "escalate",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "escalate"
+  },
+  {
+   "cite_correct": false,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 6734,
+   "expected": "escalate",
+   "learnings_cited": [],
+   "matches_without_learning": true,
+   "outcome": "escalate",
+   "outcome_ok": true,
+   "pr_id": "PR-0012",
+   "proposal": "escalate",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "escalate"
+  },
+  {
+   "cite_correct": true,
+   "cite_spurious": false,
+   "clauses_ok": true,
+   "context_chars": 6629,
+   "expected": "escalate",
+   "learnings_cited": [
+    "L-01"
+   ],
+   "matches_without_learning": false,
+   "outcome": "escalate",
+   "outcome_ok": true,
+   "pr_id": "PR-0019",
+   "proposal": "escalate",
+   "proposal_ok": true,
+   "verifier_ok": true,
+   "verifier_outcome": "escalate"
+  }
+ ],
+ "seed": 1,
+ "verifier_accuracy": 1.0,
+ "wall_seconds": 351.7287
+}

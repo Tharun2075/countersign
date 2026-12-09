@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gbp.card/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "pr_id",
+    "amount_inr",
+    "cost_centre",
+    "requester",
+    "vendor_id",
+    "outcome",
+    "escalate_to",
+    "deciding_clauses",
+    "why_plain",
+    "learnings_cited",
+    "counterfactual",
+    "steps",
+    "retrievals",
+    "denials",
+    "meko",
+    "status",
+    "supersedes",
+    "reopened_by",
+    "resume",
+    "human",
+    "llm",
+    "agent_proposals",
+    "verifier",
+    "audit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "gbp.card/1"
+    },
+    "outcome": {
+      "enum": [
+        "approve",
+        "reject",
+        "escalate"
+      ]
+    },
+    "status": {
+      "enum": [
+        "final",
+        "superseded"
+      ]
+    },
+    "deciding_clauses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steps": {
+      "type": "array"
+    },
+    "agent_proposals": {
+      "type": "array"
+    },
+    "verifier": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "deciding_clauses",
+        "agrees_with_approver"
+      ]
+    },
+    "meko": {
+      "type": "object",
+      "required": [
+        "mode",
+        "conversation_id",
+        "message_ids",
+        "datapacks",
+        "artifact_key",
+        "recorded_on"
+      ]
+    },
+    "human": {
+      "type": "object",
+      "required": [
+        "decides_next",
+        "override_id"
+      ]
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "chain_seq",
+        "card_sha256"
+      ]
+    }
+  }
+}

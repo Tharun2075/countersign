@@ -1,0 +1,4 @@
+{% macro trace(id, label="") %}
+<button class="copy" type="button" data-copy="{{ id }}" title="{{ meko_how }}">{{ id }}</button>{% if label %} <span class="muted">{{ label }}</span>{% endif %}
+{% endmacro %}
+{% macro chipo(outcome) %}<span class="chip {{ chip(outcome) }}">{{ outcome }}</span>{% endmacro %}

@@ -1,0 +1,32 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import chipo with context %}
+{% block body %}
+<h1>{{ lr.learn_id }} <span class="chip {{ 'bad' if lr.status == 'revoked' else 'ok' }}">{{ lr.status }}</span></h1>
+<p>{{ lr.text }}</p>
+<p class="muted">Clause <code>{{ lr.clause }}</code> · created {{ lr.created_at }}{% if lr.expires_at %} · expires {{ lr.expires_at }}{% endif %}</p>
+
+<h2>1. Where it came from</h2>
+<p>Human override <strong>{{ lr.source_override }}</strong> on <strong>{{ lr.source_pr }}</strong>, decided by {{ lr.decided_by }}{% if override.decided_on %} on {{ override.decided_on }}{% endif %}.</p>
+{% if override.reason %}<p>“{{ override.reason }}”</p>{% endif %}
+
+<h2>2. Decisions that cited it</h2>
+{% if citing %}
+<table><thead><tr><th>PR</th><th>Outcome</th><th class="num">Amount (INR)</th></tr></thead><tbody>
+{% for c in citing %}<tr><td><a href="../cards/{{ c._slug }}.html">{{ c.pr_id }}</a></td><td>{{ chipo(c.outcome) }}</td><td class="num">{{ c.amount_inr|inr }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">No decision card cites this yet.</p>{% endif %}
+
+{% if lr.status == "revoked" %}
+<h2>3. Revocation</h2>
+<p>Revoked on {{ lr.revoked_at }}{% if lr.revoked_reason %}: {{ lr.revoked_reason }}{% endif %}</p>
+<h2>4. Blast radius</h2>
+{% if blast %}
+<p>These decisions relied on this learning and were reopened:</p>
+<table><thead><tr><th>PR</th><th>Was</th><th>Reopened as</th></tr></thead><tbody>
+{% for b in blast %}<tr><td><a href="../cards/{{ b.pr_id }}.html">{{ b.pr_id }}</a></td><td>{{ chipo(b.outcome) }}</td>
+<td>{% if b.reopened_slug %}<a href="../cards/{{ b.reopened_slug }}.html">{{ chipo(b.reopened_outcome) }}</a>{% else %}<span class="muted">not reopened yet</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">No citing decisions found.</p>{% endif %}
+{% endif %}
+<p class="muted">Other learnings: <a href="L-01.html">L-01</a> · <a href="L-02.html">L-02</a></p>
+{% endblock %}

@@ -1,0 +1,30 @@
+@font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font: 400 32px/1.35 "Geist", sans-serif; }
+.slide { position: relative; width: 1920px; height: 1080px; padding: 80px 120px 150px; display: flex; flex-direction: column; gap: 36px; }
+.kicker { font: 500 28px/1 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 400 96px/1.02 "Instrument Serif", serif; letter-spacing: -.01em; }
+h1.hero { font-size: 220px; line-height: .9; color: var(--accent); }
+.lede { font-size: 44px; line-height: 1.25; color: var(--ink); max-width: 1500px; }
+.muted { color: var(--muted); }
+.small { font-size: 30px; color: var(--muted); }
+.mono { font-family: "Geist Mono", monospace; }
+.big { font: 400 200px/1 "Instrument Serif", serif; color: var(--accent); padding-bottom: 24px; }
+.big.b { color: var(--muted); }
+.row { display: flex; gap: 64px; align-items: flex-start; }
+.grow { flex: 1; }
+.shot { border: 2px solid var(--line); background: var(--surface); display: block; }
+.cap { font-size: 30px; color: var(--muted); margin-top: 18px; }
+.chip { border: 2px solid var(--line); background: var(--surface); padding: 26px 30px; }
+.chip b { display: block; font: 400 52px/1.05 "Instrument Serif", serif; color: var(--accent); margin-bottom: 8px; }
+.chip span { font-size: 30px; color: var(--muted); }
+.tint { background: var(--tint); border-left: 10px solid var(--accent); padding: 28px 36px; }
+.foot { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; justify-content: space-between; font: 400 28px/1 "Geist Mono", monospace; color: var(--muted); border-top: 2px solid var(--line); padding-top: 22px; }
+.arrow { font: 400 72px/1 "Instrument Serif", serif; color: var(--line); align-self: center; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 20px 24px; border-bottom: 2px solid var(--line); font-size: 36px; }
+th { font: 500 28px/1 "Geist Mono", monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.n { font: 400 72px/1 "Instrument Serif", serif; }
+td.a { color: var(--accent); } td.bm { color: var(--muted); }

@@ -1,0 +1,10 @@
+# gitleaks config (tools/make_release.sh): default rules, plus one allowlist entry.
+# args_key in fixtures/meko/*.jsonl is a sha256 of (tool, args) used to match replay calls, not a credential.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "replay fixture args_key hashes"
+regexTarget = "match"
+# match target: only the exact args_key": "<64 hex>" match (how generic-api-key reports it) is skipped; any other secret on the same line is still reported
+regexes = ['''^args_key": "[0-9a-f]{64}"$''']

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "countersign"
+version = "0.1.0"
+description = "Countersign: auditable multi-agent purchase decisions with Meko memory"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Tharun Reddy Kandukuri" }]
+dependencies = [
+    "mcp",
+    "httpx",
+    # pinned to 1.31.x: the pin-before-startup check relies on core.py sending SSLRequest and then
+    # ctx.wrap_socket before the password; re-check db/seed.py pinned_context on any upgrade
+    "pg8000>=1.31,<1.32",
+    "jinja2",
+    "markupsafe",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic"]
+dev = ["pytest", "numpy", "pillow"]  # tools/brand_check.py reads image pixels
+
+[tool.setuptools.packages.find]
+include = ["countersign*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

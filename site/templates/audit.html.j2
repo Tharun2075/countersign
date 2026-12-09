@@ -1,0 +1,11 @@
+{% extends "base.html.j2" %}
+{% block body %}
+<h1>Audit</h1>
+<p>Every step, card, learning and revocation is a line in a hash chain. You do not have to trust this page: the checker is a separate stdlib-only script.</p>
+<h2>Verify it yourself</h2>
+<pre id="verify">{{ verify_cmd }}</pre>
+<p class="muted">It exits 0 when every link and every card hash matches, and prints <code>FIRST_BAD seq=N</code> at the first broken line.</p>
+{% if head %}<p>Chain head: <button class="copy" type="button" data-copy="{{ head }}">{{ head }}</button></p>{% endif %}
+<h2>Report{% if report_name %} <span class="muted mono">{{ report_name }}</span>{% endif %}</h2>
+{% if report %}<pre>{{ report }}</pre>{% else %}<p class="muted">No audit report yet. Run <code>make audit PERIOD=2026-09</code>.</p>{% endif %}
+{% endblock %}

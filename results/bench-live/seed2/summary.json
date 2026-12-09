@@ -1,0 +1,147 @@
+{
+ "arms": {
+  "A": {
+   "context_search_blocked_total": 0,
+   "cost_inr": 0,
+   "label": "A: Meko memory",
+   "learning_cited_correct": {
+    "max": 3,
+    "mean": 3.0,
+    "min": 3,
+    "stdev": null
+   },
+   "learning_cited_spurious": {
+    "max": 1,
+    "mean": 1.0,
+    "min": 1,
+    "stdev": null
+   },
+   "meko_calls_by_class_total": {
+    "mem": 4,
+    "other": 79,
+    "searches": 16,
+    "turns": 40
+   },
+   "metrics": {
+    "agent_proposal_accuracy": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "stdev": null
+    },
+    "agreement_with_expected_without_learning": {
+     "max": 0.625,
+     "mean": 0.625,
+     "min": 0.625,
+     "stdev": null
+    },
+    "clause_accuracy": {
+     "max": 0.875,
+     "mean": 0.875,
+     "min": 0.875,
+     "stdev": null
+    },
+    "context_chars": {
+     "max": 56559,
+     "mean": 56559.0,
+     "min": 56559,
+     "stdev": null
+    },
+    "outcome_accuracy": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "stdev": null
+    },
+    "verifier_accuracy": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "stdev": null
+    }
+   },
+   "runs": 1,
+   "seeds": [
+    2
+   ]
+  },
+  "B": {
+   "context_search_blocked_total": 0,
+   "cost_inr": 0,
+   "label": "B: same prompts, memory retrieval off",
+   "learning_cited_correct": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0,
+    "stdev": null
+   },
+   "learning_cited_spurious": {
+    "max": 0,
+    "mean": 0.0,
+    "min": 0,
+    "stdev": null
+   },
+   "meko_calls_by_class_total": {
+    "mem": 0,
+    "other": 72,
+    "searches": 0,
+    "turns": 40
+   },
+   "metrics": {
+    "agent_proposal_accuracy": {
+     "max": 0.625,
+     "mean": 0.625,
+     "min": 0.625,
+     "stdev": null
+    },
+    "agreement_with_expected_without_learning": {
+     "max": 1.0,
+     "mean": 1.0,
+     "min": 1.0,
+     "stdev": null
+    },
+    "clause_accuracy": {
+     "max": 0.625,
+     "mean": 0.625,
+     "min": 0.625,
+     "stdev": null
+    },
+    "context_chars": {
+     "max": 30076,
+     "mean": 30076.0,
+     "min": 30076,
+     "stdev": null
+    },
+    "outcome_accuracy": {
+     "max": 0.625,
+     "mean": 0.625,
+     "min": 0.625,
+     "stdev": null
+    },
+    "verifier_accuracy": {
+     "max": 0.625,
+     "mean": 0.625,
+     "min": 0.625,
+     "stdev": null
+    }
+   },
+   "runs": 1,
+   "seeds": [
+    2
+   ]
+  }
+ },
+ "method": "Mode record: both arms ran the full decision flow against live Meko on the 8 memory-sensitive PRs (PR-0005, PR-0012, PR-0019, PR-0023, PR-0026, PR-0029, PR-0031, PR-0034); arm B gets no learnings and no override turns. 1 seeds per arm (2..2); each seed shuffles the order of the non-dependent PRs and keeps PR-0012 before PR-0019 and PR-0026 before PR-0029/34/38. Arm A: agents with Meko memory (learnings from approved human overrides, context_search). Arm B: the same agents and the same prompts with memory retrieval off (empty learnings list, context_search blocked); no policy text is added. Both arms are scored against data/expected.json; the rules engine is the verifier. The agents' own proposal accuracy and the verifier outcome accuracy are reported separately. Synthetic data; no vendor figure is used.",
+ "mode": "record",
+ "n_prs": 8,
+ "runs_per_arm": 1,
+ "seeds": [
+  2
+ ],
+ "subset": "bench-lite 8 PRs",
+ "units": {
+  "context_chars": "chars (LLM on; token counts are in the cards)",
+  "cost": "Rs 0 (free tier)",
+  "wall_seconds": "kept per run in raw/ only; not compared across arms (arm B makes fewer Meko calls, so time is not like for like)"
+ }
+}

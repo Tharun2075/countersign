@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Accuracy vs answer key: Meko memory (A) and no memory (B)">
+<rect width="720" height="420" fill="#FCFBF7"/>
+<text x="64" y="34" font-family="'Instrument Serif', serif" font-size="20" fill="#14120F">Accuracy vs answer key: Meko memory (A) and no memory (B)</text>
+<line x1="64" y1="324.0" x2="696" y2="324.0" stroke="#8F877B" stroke-opacity="0.35" stroke-width="1"/>
+<text x="56" y="328.0" text-anchor="end" font-family="'Geist Mono', ui-monospace" font-size="11" fill="#5E5850">0%</text>
+<line x1="64" y1="259.0" x2="696" y2="259.0" stroke="#8F877B" stroke-opacity="0.35" stroke-width="1"/>
+<text x="56" y="263.0" text-anchor="end" font-family="'Geist Mono', ui-monospace" font-size="11" fill="#5E5850">25%</text>
+<line x1="64" y1="194.0" x2="696" y2="194.0" stroke="#8F877B" stroke-opacity="0.35" stroke-width="1"/>
+<text x="56" y="198.0" text-anchor="end" font-family="'Geist Mono', ui-monospace" font-size="11" fill="#5E5850">50%</text>
+<line x1="64" y1="129.0" x2="696" y2="129.0" stroke="#8F877B" stroke-opacity="0.35" stroke-width="1"/>
+<text x="56" y="133.0" text-anchor="end" font-family="'Geist Mono', ui-monospace" font-size="11" fill="#5E5850">75%</text>
+<line x1="64" y1="64.0" x2="696" y2="64.0" stroke="#8F877B" stroke-opacity="0.35" stroke-width="1"/>
+<text x="56" y="68.0" text-anchor="end" font-family="'Geist Mono', ui-monospace" font-size="11" fill="#5E5850">100%</text>
+<rect x="99.5" y="64.0" width="86.9" height="260.0" fill="#A64476"><title>A outcome: mean 100.0% over 1 runs</title></rect>
+<text x="143.0" y="56.0" text-anchor="middle" font-family="'Geist Mono', ui-monospace" font-size="12" font-weight="600" fill="#14120F">100.0%</text>
+<text x="143.0" y="342" text-anchor="middle" font-family="'Geist', system-ui" font-size="12" fill="#14120F">A outcome</text>
+<text x="143.0" y="358" text-anchor="middle" font-family="'Geist', system-ui" font-size="10" fill="#5E5850">n=1 runs</text>
+<rect x="257.6" y="161.5" width="86.9" height="162.5" fill="#C47A3C"><title>B outcome: mean 62.5% over 1 runs</title></rect>
+<text x="301.0" y="153.5" text-anchor="middle" font-family="'Geist Mono', ui-monospace" font-size="12" font-weight="600" fill="#14120F">62.5%</text>
+<text x="301.0" y="342" text-anchor="middle" font-family="'Geist', system-ui" font-size="12" fill="#14120F">B outcome</text>
+<text x="301.0" y="358" text-anchor="middle" font-family="'Geist', system-ui" font-size="10" fill="#5E5850">n=1 runs</text>
+<rect x="415.6" y="96.5" width="86.9" height="227.5" fill="#3E7C82"><title>A clauses: mean 87.5% over 1 runs</title></rect>
+<text x="459.0" y="88.5" text-anchor="middle" font-family="'Geist Mono', ui-monospace" font-size="12" font-weight="600" fill="#14120F">87.5%</text>
+<text x="459.0" y="342" text-anchor="middle" font-family="'Geist', system-ui" font-size="12" fill="#14120F">A clauses</text>
+<text x="459.0" y="358" text-anchor="middle" font-family="'Geist', system-ui" font-size="10" fill="#5E5850">n=1 runs</text>
+<rect x="573.5" y="161.5" width="86.9" height="162.5" fill="#7A7A2E"><title>B clauses: mean 62.5% over 1 runs</title></rect>
+<text x="617.0" y="153.5" text-anchor="middle" font-family="'Geist Mono', ui-monospace" font-size="12" font-weight="600" fill="#14120F">62.5%</text>
+<text x="617.0" y="342" text-anchor="middle" font-family="'Geist', system-ui" font-size="12" fill="#14120F">B clauses</text>
+<text x="617.0" y="358" text-anchor="middle" font-family="'Geist', system-ui" font-size="10" fill="#5E5850">n=1 runs</text>
+<text x="64" y="406" font-family="'Geist', system-ui" font-size="10" fill="#5E5850">Synthetic data. Bar = mean, line = min to max across runs.</text>
+</svg>

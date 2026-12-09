@@ -1,0 +1,122 @@
+# Synthetic data, fictional, generated for a demo
+po_id,vendor_id,cost_centre_id,requester_id,po_date,budget_line,amount_inr,outstanding_inr,status,expected_delivery,invoice_ref,description
+PO-0001,V-050,CC-06,E-09,2026-07-02,opex,106400,106400,open,2026-07-24,,IT peripherals
+PO-0002,V-047,CC-06,E-08,2026-04-16,opex,308100,92400,partially_received,2026-07-16,,Spares and consumables
+PO-0003,V-029,CC-04,E-11,2026-03-20,opex,9700,9700,open,2026-07-01,,Safety supplies
+PO-0004,V-014,CC-02,E-07,2026-02-18,opex,55300,55300,open,2026-03-22,INV-FAKE-1016,Spares and consumables
+PO-0005,V-017,CC-03,E-06,2026-05-28,opex,362400,181200,partially_received,2026-06-21,,Spares and consumables
+PO-0006,V-020,CC-03,E-06,2026-01-16,opex,14100,7000,partially_received,2026-02-11,INV-FAKE-4376,Tooling refill
+PO-0007,V-053,CC-05,E-12,2026-03-01,opex,7000,7000,open,2026-05-06,INV-FAKE-3567,Tooling refill
+PO-0008,V-010,CC-02,E-07,2026-07-06,opex,108500,108500,open,2026-09-15,INV-FAKE-2580,Annual service visit
+PO-0009,V-040,CC-01,E-05,2026-06-03,opex,17400,12100,partially_received,2026-10-01,INV-FAKE-4684,Calibration batch
+PO-0010,V-027,CC-02,E-07,2026-02-14,opex,45300,45300,open,2026-06-11,,Freight lane booking
+PO-0011,V-015,CC-01,E-05,2026-04-23,capex,61800,61800,open,2026-07-09,INV-FAKE-1068,Raw material lot
+PO-0012,V-053,CC-06,E-09,2026-04-21,opex,51200,25600,partially_received,2026-07-08,,Calibration batch
+PO-0013,V-029,CC-07,E-10,2026-05-20,capex,29300,29300,open,2026-08-09,INV-FAKE-1337,Facility service
+PO-0014,V-001,CC-05,E-12,2026-04-08,opex,100900,50400,partially_received,2026-06-22,,Freight lane booking
+PO-0015,V-036,CC-07,E-10,2026-05-11,opex,49200,49200,open,2026-06-03,INV-FAKE-4089,Spares and consumables
+PO-0016,V-043,CC-03,E-06,2026-06-09,opex,8500,8500,open,2026-08-11,,Safety supplies
+PO-0017,V-002,CC-06,E-09,2026-04-28,opex,21000,10500,partially_received,2026-07-06,,Tooling refill
+PO-0018,V-008,CC-07,E-10,2026-03-03,opex,81600,24400,partially_received,2026-04-26,,Tooling refill
+PO-0019,V-033,CC-05,E-12,2026-02-06,opex,7600,5300,partially_received,2026-05-12,,Raw material lot
+PO-0020,V-050,CC-02,E-07,2026-06-27,opex,265700,265700,open,2026-10-16,INV-FAKE-4119,Raw material lot
+PO-0021,V-003,CC-07,E-10,2026-04-09,opex,199600,199600,open,2026-07-10,,Safety supplies
+PO-0022,V-036,CC-06,E-09,2026-04-03,opex,101400,101400,open,2026-05-23,INV-FAKE-1392,Calibration batch
+PO-0023,V-057,CC-01,E-05,2026-02-04,opex,103300,30900,partially_received,2026-03-16,INV-FAKE-3078,IT peripherals
+PO-0024,V-051,CC-05,E-12,2026-04-17,opex,42400,42400,open,2026-08-02,,Annual service visit
+PO-0025,V-011,CC-04,E-11,2026-04-23,opex,102300,102300,open,2026-05-13,,Packaging lot
+PO-0026,V-002,CC-06,E-08,2026-03-30,capex,398800,279100,partially_received,2026-04-24,INV-FAKE-1022,Calibration batch
+PO-0027,V-017,CC-01,E-05,2026-02-14,capex,58400,58400,open,2026-04-08,INV-FAKE-1404,Freight lane booking
+PO-0028,V-010,CC-06,E-09,2026-06-29,opex,149300,44700,partially_received,2026-08-06,INV-FAKE-1639,Annual service visit
+PO-0029,V-040,CC-06,E-08,2026-01-14,opex,412800,412800,open,2026-02-24,INV-FAKE-2901,Calibration batch
+PO-0030,V-020,CC-07,E-10,2026-03-13,opex,203900,203900,open,2026-05-08,,Tooling refill
+PO-0031,V-031,CC-07,E-10,2026-06-07,opex,52900,52900,open,2026-07-28,,Facility service
+PO-0032,V-051,CC-06,E-08,2026-02-01,opex,131800,131800,open,2026-04-09,INV-FAKE-2539,Calibration batch
+PO-0033,V-021,CC-06,E-08,2026-04-10,opex,312800,93800,partially_received,2026-05-25,INV-FAKE-2266,Freight lane booking
+PO-0034,V-050,CC-07,E-10,2026-07-09,opex,420100,210000,partially_received,2026-10-01,INV-FAKE-2630,Calibration batch
+PO-0035,V-028,CC-02,E-07,2026-05-22,opex,6600,4600,partially_received,2026-08-10,INV-FAKE-2161,Calibration batch
+PO-0036,V-056,CC-04,E-11,2026-07-03,capex,139800,139800,open,2026-10-23,,Packaging lot
+PO-0037,V-011,CC-06,E-08,2026-04-29,opex,164500,164500,open,2026-06-05,INV-FAKE-1649,Calibration batch
+PO-0038,V-059,CC-01,E-05,2026-06-19,opex,188800,188800,open,2026-08-09,,Annual service visit
+PO-0039,V-034,CC-06,E-08,2026-02-21,capex,16600,16600,open,2026-05-15,,Safety supplies
+PO-0040,V-028,CC-06,E-09,2026-05-01,opex,76800,76800,open,2026-08-07,,Annual service visit
+PO-0041,V-040,CC-02,E-07,2026-01-06,capex,9900,9900,open,2026-03-18,,Calibration batch
+PO-0042,V-022,CC-01,E-05,2026-02-28,opex,6500,6500,open,2026-06-14,,Safety supplies
+PO-0043,V-045,CC-07,E-10,2026-02-08,opex,130500,130500,open,2026-05-23,,Tooling refill
+PO-0044,V-047,CC-02,E-07,2026-03-06,capex,20900,20900,open,2026-06-27,,Safety supplies
+PO-0045,V-025,CC-02,E-07,2026-04-16,opex,454600,454600,open,2026-08-04,,Facility service
+PO-0046,V-040,CC-02,E-07,2026-05-15,opex,21200,21200,open,2026-07-12,INV-FAKE-3441,Raw material lot
+PO-0047,V-003,CC-01,E-05,2026-02-05,opex,101600,71100,partially_received,2026-04-18,INV-FAKE-4587,Safety supplies
+PO-0048,V-054,CC-05,E-12,2026-03-27,opex,117000,117000,open,2026-05-24,INV-FAKE-1434,Tooling refill
+PO-0049,V-008,CC-02,E-07,2026-03-29,opex,256400,128200,partially_received,2026-05-07,,Packaging lot
+PO-0050,V-017,CC-07,E-10,2026-07-06,opex,450600,135100,partially_received,2026-10-05,,Spares and consumables
+PO-0051,V-060,CC-03,E-06,2026-03-16,opex,227000,227000,open,2026-07-07,INV-FAKE-4537,Annual service visit
+PO-0052,V-031,CC-03,E-06,2026-06-27,opex,16000,16000,open,2026-08-31,,Annual service visit
+PO-0053,V-053,CC-04,E-11,2026-01-13,opex,459900,459900,open,2026-02-20,,Annual service visit
+PO-0054,V-037,CC-05,E-12,2026-04-07,opex,42000,42000,open,2026-04-29,,Freight lane booking
+PO-0055,V-025,CC-07,E-10,2026-01-25,opex,332300,332300,open,2026-04-13,,IT peripherals
+PO-0056,V-036,CC-02,E-07,2026-03-06,opex,13100,9100,partially_received,2026-05-24,,Safety supplies
+PO-0057,V-006,CC-03,E-06,2026-01-07,capex,21200,6300,partially_received,2026-03-29,,Calibration batch
+PO-0058,V-054,CC-01,E-05,2026-06-21,opex,472500,330700,partially_received,2026-08-12,INV-FAKE-2122,Raw material lot
+PO-0059,V-056,CC-02,E-07,2026-02-04,opex,171400,171400,open,2026-02-27,,Packaging lot
+PO-0060,V-046,CC-05,E-12,2026-04-14,capex,183700,91800,partially_received,2026-05-11,,Freight lane booking
+PO-0061,V-017,CC-01,E-05,2026-04-05,opex,7200,7200,open,2026-05-20,,Safety supplies
+PO-0062,V-026,CC-07,E-10,2026-01-09,opex,14200,14200,open,2026-03-03,,Tooling refill
+PO-0063,V-054,CC-03,E-06,2026-03-31,opex,348900,174400,partially_received,2026-07-01,INV-FAKE-2138,Safety supplies
+PO-0064,V-038,CC-01,E-05,2026-03-23,opex,55800,55800,open,2026-05-25,INV-FAKE-2960,Safety supplies
+PO-0065,V-027,CC-04,E-11,2026-01-15,capex,54500,54500,open,2026-03-22,,Packaging lot
+PO-0066,V-020,CC-03,E-06,2026-06-21,opex,11900,8300,partially_received,2026-07-11,INV-FAKE-2012,IT peripherals
+PO-0067,V-054,CC-04,E-11,2026-01-09,opex,26700,18600,partially_received,2026-03-15,INV-FAKE-3942,Tooling refill
+PO-0068,V-039,CC-05,E-12,2026-02-27,opex,300600,300600,open,2026-06-09,,Tooling refill
+PO-0069,V-050,CC-01,E-05,2026-06-04,opex,330100,330100,open,2026-08-21,,Annual service visit
+PO-0070,V-043,CC-01,E-05,2026-03-11,opex,8500,2500,partially_received,2026-06-04,,Calibration batch
+PO-0071,V-060,CC-06,E-09,2026-04-20,capex,336600,336600,open,2026-07-24,INV-FAKE-3449,IT peripherals
+PO-0072,V-023,CC-05,E-12,2026-01-20,opex,139000,69500,partially_received,2026-04-01,INV-FAKE-4125,Freight lane booking
+PO-0073,V-011,CC-02,E-07,2026-03-16,opex,25200,17600,partially_received,2026-04-11,INV-FAKE-1969,Calibration batch
+PO-0074,V-035,CC-03,E-06,2026-06-24,opex,21700,6500,partially_received,2026-08-15,INV-FAKE-2386,Tooling refill
+PO-0075,V-034,CC-05,E-12,2026-01-09,capex,225900,112900,partially_received,2026-02-20,INV-FAKE-4257,Tooling refill
+PO-0076,V-003,CC-07,E-10,2026-02-22,opex,348000,243500,partially_received,2026-04-04,,Facility service
+PO-0077,V-021,CC-01,E-05,2026-02-04,opex,56000,56000,open,2026-05-03,,Safety supplies
+PO-0078,V-025,CC-06,E-09,2026-05-20,opex,17900,17900,open,2026-07-17,,Spares and consumables
+PO-0079,V-055,CC-01,E-05,2026-04-03,opex,19500,19500,open,2026-05-14,,Tooling refill
+PO-0080,V-050,CC-05,E-12,2026-04-20,opex,40600,40600,open,2026-05-23,,Packaging lot
+PO-0081,V-055,CC-06,E-08,2026-07-02,opex,299000,299000,open,2026-08-16,INV-FAKE-2342,Packaging lot
+PO-0082,V-045,CC-06,E-08,2026-07-04,opex,84100,84100,open,2026-09-03,INV-FAKE-4444,Packaging lot
+PO-0083,V-023,CC-04,E-11,2026-02-09,capex,33100,33100,open,2026-05-16,,Facility service
+PO-0084,V-049,CC-05,E-12,2026-06-21,opex,364500,364500,open,2026-07-22,INV-FAKE-2685,Spares and consumables
+PO-0085,V-043,CC-07,E-10,2026-01-09,opex,43500,30400,partially_received,2026-03-26,INV-FAKE-1023,Safety supplies
+PO-0086,V-001,CC-02,E-07,2026-07-03,opex,71100,71100,open,2026-09-09,,Packaging lot
+PO-0087,V-016,CC-06,E-09,2026-07-02,capex,140000,140000,open,2026-06-30,INV-FAKE-5521,Server room power distribution
+PO-0088,V-022,CC-03,E-06,2026-05-29,capex,20100,6000,partially_received,2026-09-21,,Packaging lot
+PO-0089,V-012,CC-04,E-11,2026-01-27,capex,102500,102500,open,2026-05-14,,Freight lane booking
+PO-0090,V-022,CC-06,E-09,2026-05-25,opex,11200,11200,open,2026-08-04,,Packaging lot
+PO-0091,V-009,CC-06,E-09,2026-07-01,opex,26100,26100,open,2026-09-16,INV-FAKE-2536,Spares and consumables
+PO-0092,V-043,CC-04,E-11,2026-03-07,opex,96800,96800,open,2026-05-18,INV-FAKE-4791,Freight lane booking
+PO-0093,V-045,CC-07,E-10,2026-07-08,opex,437100,218500,partially_received,2026-08-23,,Annual service visit
+PO-0094,V-049,CC-07,E-10,2026-04-20,capex,150400,150400,open,2026-06-05,,Raw material lot
+PO-0095,V-026,CC-06,E-09,2026-03-27,opex,107600,107600,open,2026-07-16,,Safety supplies
+PO-0096,V-010,CC-03,E-06,2026-05-18,opex,7500,7500,open,2026-08-12,,Spares and consumables
+PO-0097,V-043,CC-06,E-09,2026-05-14,opex,340100,170000,partially_received,2026-07-29,,Safety supplies
+PO-0098,V-032,CC-02,E-07,2026-04-21,opex,184200,184200,open,2026-08-09,INV-FAKE-2395,Annual service visit
+PO-0099,V-008,CC-06,E-08,2026-04-08,capex,20600,6100,partially_received,2026-07-15,,IT peripherals
+PO-0100,V-004,CC-05,E-12,2026-01-22,opex,8300,8300,open,2026-03-14,,Raw material lot
+PO-0101,V-013,CC-01,E-05,2026-04-02,opex,430300,430300,open,2026-05-26,INV-FAKE-4372,Spares and consumables
+PO-0102,V-056,CC-02,E-07,2026-07-12,opex,201200,140800,partially_received,2026-11-02,,IT peripherals
+PO-0103,V-041,CC-06,E-09,2026-02-03,opex,7300,7300,open,2026-03-19,INV-FAKE-2170,Raw material lot
+PO-0104,V-035,CC-06,E-09,2026-02-01,capex,287800,287800,open,2026-04-16,INV-FAKE-4871,Tooling refill
+PO-0105,V-013,CC-03,E-06,2026-02-03,capex,30000,30000,open,2026-04-11,,Tooling refill
+PO-0106,V-036,CC-01,E-05,2026-05-29,opex,8200,4100,partially_received,2026-09-17,INV-FAKE-4886,IT peripherals
+PO-0107,V-020,CC-03,E-06,2026-05-10,opex,128000,64000,partially_received,2026-07-26,INV-FAKE-1813,Spares and consumables
+PO-0108,V-011,CC-07,E-10,2026-06-07,opex,183100,183100,open,2026-09-05,,IT peripherals
+PO-0109,V-017,CC-02,E-07,2026-04-27,opex,16100,16100,open,2026-08-20,,IT peripherals
+PO-0110,V-039,CC-01,E-05,2026-04-06,opex,56400,56400,open,2026-07-16,,Spares and consumables
+PO-0111,V-012,CC-04,E-11,2026-05-12,capex,7900,7900,open,2026-07-07,,Annual service visit
+PO-0112,V-037,CC-06,E-08,2026-04-16,opex,9100,9100,open,2026-07-06,INV-FAKE-4135,Packaging lot
+PO-0113,V-015,CC-07,E-10,2026-03-30,opex,6600,1900,partially_received,2026-07-12,,Safety supplies
+PO-0114,V-039,CC-01,E-05,2026-02-18,opex,279400,279400,open,2026-05-22,,Packaging lot
+PO-0115,V-033,CC-04,E-11,2026-06-23,opex,172400,86200,partially_received,2026-09-17,,Spares and consumables
+PO-0116,V-034,CC-06,E-08,2026-05-30,opex,175400,87700,partially_received,2026-06-20,,IT peripherals
+PO-0117,V-003,CC-01,E-05,2026-01-22,opex,137200,137200,open,2026-05-18,,Tooling refill
+PO-0118,V-016,CC-07,E-10,2026-04-27,opex,9300,9300,open,2026-08-07,,Facility service
+PO-0119,V-001,CC-02,E-07,2026-05-17,opex,8800,8800,open,2026-09-09,INV-FAKE-4356,Tooling refill
+PO-0120,V-010,CC-02,E-07,2026-01-17,opex,326000,163000,partially_received,2026-04-12,INV-FAKE-2167,Tooling refill

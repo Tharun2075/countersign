@@ -1,0 +1,55 @@
+{
+  "app": "contextcon-remember-everything-hackerearth",
+  "kind": "SELL",
+  "status": "approved",
+  "version": 1,
+  "approved_by": "chair:study-look (LOOK-PICK)",
+  "approved_at": "",
+  "method_run": "study-look (LOOK.md)",
+  "lane": {
+    "accent": "#5A163A",
+    "highlight": "#ECAD79"
+  },
+  "light": {
+    "bg": "#F7F5EF",
+    "surface": "#FCFBF7",
+    "ink": "#14120F",
+    "muted": "#5E5850",
+    "line": "#8F877B",
+    "accent": "#5A163A",
+    "tint": "#F1E4EA",
+    "highlight": "#ECAD79",
+    "success": "#2F6B3A",
+    "warn": "#8A5A00",
+    "error": "#B3261E"
+  },
+  "dark": {
+    "bg": "#13110E",
+    "surface": "#1D1A16",
+    "ink": "#F3EFE7",
+    "muted": "#A69F94",
+    "line": "#6B645A",
+    "accent": "#F5C2DB",
+    "tint": "#3A1F2C",
+    "highlight": "#ECAD79",
+    "success": "#7BC48A",
+    "warn": "#E7B65A",
+    "error": "#F08A80"
+  },
+  "chart": [
+    "#A64476",
+    "#C47A3C",
+    "#3E7C82",
+    "#7A7A2E",
+    "#8A8178"
+  ],
+  "type": {
+    "display": "Instrument Serif",
+    "body": "Geist",
+    "mono": "Geist Mono"
+  },
+  "motion": {},
+  "print": {},
+  "allow_external": [],
+  "tolerance_de00": 1.0
+}

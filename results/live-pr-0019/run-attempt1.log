@@ -1,0 +1,3 @@
+quota-run: ledger 1008 rows; caps turns=30 searches=10
+PR-0019 ESCALATE clauses=4.4,6.3 cites=L-01<-OV-01
+quota-run: rc=0 ledger 1008->1015 rows; this run turns=5 searches=2 mem=5 datapacks=0

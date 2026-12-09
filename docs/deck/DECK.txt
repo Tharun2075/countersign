@@ -1,0 +1,218 @@
+CONTEXTCON · THEME 07 · REMEMBER EVERYTHING
+
+Countersign
+
+AI agents propose purchase decisions. Rules verify. Humans decide.
+PR-0019 result: ESCALATE under clauses 4.4 and 6.3, because learning L-01
+(from a human override, OV-01) is in memory. Without the learning it would have
+been APPROVE.
+
+8/8
+
+right with Meko memory
+
+5/8
+
+right without
+
+8 memory-sensitive requests. Live run, 2 seeds, synthetic data, not a
+significance test.
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 1/8
+
+SCORE-SHEET CRITERION 2 OF 6 · WEIGHT 25
+
+Impact & usefulness
+The approver who signs off purchase requests. A human caught a split
+purchase once. Now the agents remember.
+Rs 1,30,000 + Rs 1,60,000 =
+Rs 2,90,000, above the Rs 2
+lakh limit.
+One override became learning L-01.
+PR-0019 escalates to the procurement
+committee.
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 2/8
+
+SCORE-SHEET CRITERION 1 OF 6 · WEIGHT 30
+
+Use of Meko
+Seven Meko parts hold what the agents remember. MEKO-USE.md maps
+each one to a file, a line and a trace ID.
+Conversations
+
+Memory
+
+Knowledge base
+Artifacts
+
+Datapacks (3)
+Decision traces
+
+Postgres via AMP
+
+442
+Meko turns in the live record
+
+172
+searches in the live record
+
+40/40
+conversation IDs resolved
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 3/8
+
+SCORE-SHEET CRITERION 3 OF 6 · WEIGHT 20
+
+Technical execution
+Agents propose. Code verifies. Every record is hash-chained.
+5 agents
+intake · budget ·
+vendor_risk · policy ·
+approver
+
+→
+
+Rules engine
+deterministic
+verdict
+
+43
+
+309 25
+
+decision cards
+
+audit records
+
+clause checks per card
+
+→
+
+Human
+above the
+threshold
+
+→
+
+Decision
+Card
+hash-chained
+log
+
+Head anchored in a Meko artifact. Denied reads are logged
+(clause 3.7). Tamper-evident, not tamper-proof.
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 4/8
+
+SCORE-SHEET CRITERION 4 OF 6 · WEIGHT 15
+
+Innovation
+Unlearning: revoke a learning, and every decision that used it reopens.
+
+L-02 revoked: PR-0029, PR-0034 and PR-0038 go from APPROVE to ESCALATE. Old and new cards both stay in the log.
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 5/8
+
+SCORE-SHEET CRITERION 5 OF 6
+
+Presentation
+Every claim has a place to check it, in this order.
+LOOK AT
+
+WHAT YOU SEE
+
+Video, 3:01
+(youtu.be/OsVFSf7SBrE)
+
+PR-0019: a remembered override · 43 decisions, one audit report · Seven Meko
+parts on screen · Revoke a learning, reopen its decisions · Tested with and
+without learnings · Hash chain, replay, run it yourself
+
+Live demo
+
+the cards for PR-0019 and PR-0023, the revocation, the audit check
+
+make setup · make demo ·
+make verify
+
+offline, no key, no network
+
+MEKO-USE.md · METRICS.md ·
+LIMITS.md
+
+Meko map, results, honest limits
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 6/8
+
+SCORE-SHEET CRITERION 6 OF 6
+
+Design consistency
+One locked palette and one logo on four surfaces: the demo site, the
+README, this deck and the video.
+bg
+
+ink
+
+accent
+
+tint
+
+highlight
+
+muted
+
+CI runs tools/brand_check.py --all over all four surfaces and writes docs/brand/contact-sheet.png.
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 7/8
+
+PROOF AND LIMITS
+
+Memory fixes outcomes. It costs context.
+8 MEMORY-SENSITIVE REQUESTS
+
+MEKO MEMORY
+
+NO MEMORY
+
+Outcome right
+
+8/8
+
+5/8
+
+Deciding clause right
+
+7/8
+
+5/8
+
+Context characters
+
+52,847–56,559
+
+30,019–30,076
+
+One wrong citation (PR-0031 cites L-01). Synthetic data: every person, vendor and amount is fictional. 2 seeds, not a
+significance test. A prototype, not a compliance product.
+
+Countersign: replay, verify, reopen.
+
+github.com/Tharun2075/countersign · tharun2075.github.io/countersign
+
+Countersign · 8/8
+
+

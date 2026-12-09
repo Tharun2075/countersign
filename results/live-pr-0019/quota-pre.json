@@ -1,0 +1,37 @@
+{
+ "kind": "pre",
+ "ledger_rows": 1008,
+ "last_row_ts": "2026-12-07T12:31:12+00:00",
+ "used_lifetime": {
+  "turns": 734,
+  "searches": 255,
+  "mem": 750,
+  "datapacks": 3
+ },
+ "used_record_phase": {
+  "turns": 442,
+  "searches": 172,
+  "mem": 446,
+  "datapacks": 1
+ },
+ "lifetime_cap": {
+  "turns": 1000,
+  "searches": 1000
+ },
+ "record_phase_cap": {
+  "turns": 500,
+  "searches": 240,
+  "mem": 600
+ },
+ "margin": 50,
+ "planned_run_cap": {
+  "turns": 30,
+  "searches": 10
+ },
+ "guard": {
+  "turns": "734+30+50=814<=1000",
+  "searches": "255+10+50=315<=1000"
+ },
+ "pass": true,
+ "note": "checked live before the run (same numbers); this file rebuilt from ledger rows 1..1008 after a quoting error in the first write"
+}

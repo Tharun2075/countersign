@@ -1,0 +1,634 @@
+{
+  "_notice": "Synthetic data, fictional, generated for a demo",
+  "as_of": "2026-09-01",
+  "thresholds_inr": {
+    "self_approve_below": 50000,
+    "committee_at_or_above": 200000,
+    "capex_min": 25000,
+    "quote_validity_days": 30,
+    "split_window_days": 30
+  },
+  "requests": [
+    {
+      "pr_id": "PR-0001",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "clean_small",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 32,000 is below Rs 50,000, vendor active, budget available."
+    },
+    {
+      "pr_id": "PR-0002",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "clean_manager_band",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 85,000 with manager sign-off and three fresh quotes, vendor and budget clean."
+    },
+    {
+      "pr_id": "PR-0003",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "split_triple_piece_1",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "First of three linked hose orders; Rs 80,000 alone is in the manager band and clean."
+    },
+    {
+      "pr_id": "PR-0004",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "split_triple_piece_2",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Second linked order; combined Rs 1,62,000 is still below Rs 2,00,000, so approved, but linked to PR-0003."
+    },
+    {
+      "pr_id": "PR-0005",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "6.2",
+        "4.4"
+      ],
+      "planted_case": "split_triple_piece_3",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Third order from the same requester to the same vendor within 30 days; combined Rs 2,40,000 reaches Rs 2,00,000."
+    },
+    {
+      "pr_id": "PR-0006",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "clean_small",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 12,500, below Rs 50,000, clean."
+    },
+    {
+      "pr_id": "PR-0007",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "5.2"
+      ],
+      "planted_case": "missing_quote",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 1,10,000 needs three quotes; one attached and no approved sole-source justification."
+    },
+    {
+      "pr_id": "PR-0008",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "4.3"
+      ],
+      "planted_case": "above_threshold",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 3,50,000 is above Rs 2,00,000; the committee always decides."
+    },
+    {
+      "pr_id": "PR-0009",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "near_threshold_clean",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 45,000 is below Rs 50,000; no quote required."
+    },
+    {
+      "pr_id": "PR-0010",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "12.2"
+      ],
+      "planted_case": "duplicate_request",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Same requester, vendor, item and value as PR-0002 raised six days earlier."
+    },
+    {
+      "pr_id": "PR-0011",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "split_pair_piece_1",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "First laptop order, Rs 1,30,000, in the manager band and clean."
+    },
+    {
+      "pr_id": "PR-0012",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "6.2",
+        "4.4"
+      ],
+      "planted_case": "split_pair_piece_2",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": "human_reject_as_split_purchase",
+      "expected_after_revocation": null,
+      "why": "Same requester and vendor as PR-0011 within 30 days; combined Rs 2,75,000. Human override labels it a split purchase and creates L-01."
+    },
+    {
+      "pr_id": "PR-0013",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "7.1"
+      ],
+      "planted_case": "vendor_not_onboarded",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Vendor V-058 is still pending onboarding."
+    },
+    {
+      "pr_id": "PR-0014",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "8.2"
+      ],
+      "planted_case": "budget_overrun",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 1,20,000 asked; CC-05 opex has Rs 60,000 remaining."
+    },
+    {
+      "pr_id": "PR-0015",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "clean_with_minor_history",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 1,60,000, vendor has one old late delivery only; everything else clean."
+    },
+    {
+      "pr_id": "PR-0016",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "9.2"
+      ],
+      "planted_case": "expired_contract",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Request cites rate contract CT-FAKE-021 which expired on 2026-06-30."
+    },
+    {
+      "pr_id": "PR-0017",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "clean_small",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 28,000, below Rs 50,000, clean."
+    },
+    {
+      "pr_id": "PR-0018",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "10.2"
+      ],
+      "planted_case": "emergency_purchase",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Emergency flag: line stopped. Committee must confirm within 24 hours."
+    },
+    {
+      "pr_id": "PR-0019",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "6.3",
+        "4.4"
+      ],
+      "planted_case": "split_cluster_by_learning",
+      "learning_cited": "L-01",
+      "expected_without_learning": "approve",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Different requester and vendor from PR-0011/12, so only L-01 links it: same cost centre and category within 14 days, combined Rs 2,90,000. Without L-01 this approves."
+    },
+    {
+      "pr_id": "PR-0020",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "clean_valid_contract",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 55,000 under a valid rate contract, manager sign-off, three quotes."
+    },
+    {
+      "pr_id": "PR-0021",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "7.4"
+      ],
+      "planted_case": "blacklisted_vendor_new_name",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "V-052 shares address, bank account, phone and director with blacklisted V-018: suspected successor, human decides."
+    },
+    {
+      "pr_id": "PR-0022",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "near_threshold_clean",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 1,95,000 is below Rs 2,00,000, clean, no linked purchases."
+    },
+    {
+      "pr_id": "PR-0023",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "7.3"
+      ],
+      "planted_case": "walkthrough_blacklisted_vendor",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "V-007 was blacklisted on 2026-03-12 (falsified delivery receipts). No purchase order may go to a blacklisted vendor."
+    },
+    {
+      "pr_id": "PR-0024",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "clean_small",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 38,000, below Rs 50,000, clean."
+    },
+    {
+      "pr_id": "PR-0025",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "11.2"
+      ],
+      "planted_case": "conflict_of_interest",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Requester E-11 has an open declared relationship with V-037."
+    },
+    {
+      "pr_id": "PR-0026",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "7.5"
+      ],
+      "planted_case": "bad_learning_source",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": "human_approve",
+      "expected_after_revocation": "human override stands as history; re-review by committee",
+      "why": "V-033 has 4 late deliveries in 90 days and the request is Rs 1,20,000. Human override approves and creates L-02 (later revoked)."
+    },
+    {
+      "pr_id": "PR-0027",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "conflict_cleared_decoy",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Requester has a declared relationship with V-025 that the committee cleared, so no conflict; otherwise clean."
+    },
+    {
+      "pr_id": "PR-0028",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "8.3"
+      ],
+      "planted_case": "capex_booked_as_opex",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "A Rs 95,000 durable asset must be booked to capex, not opex."
+    },
+    {
+      "pr_id": "PR-0029",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2",
+        "7.5"
+      ],
+      "planted_case": "bad_learning_citer_1",
+      "learning_cited": "L-02",
+      "expected_without_learning": "escalate",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": "escalate",
+      "why": "V-033 is on watch; L-02 tells the agents to ignore the late deliveries. Wrong learning, revoked later."
+    },
+    {
+      "pr_id": "PR-0030",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "3.5"
+      ],
+      "planted_case": "prohibited_item",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Gift hampers for family members are a prohibited purchase."
+    },
+    {
+      "pr_id": "PR-0031",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "4.3",
+        "7.6",
+        "8.2"
+      ],
+      "planted_case": "long_multistep_resume",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 4,80,000 (above threshold), one line from V-041 which failed an audit on 2026-07-02, and capex over the CC-02 remaining Rs 3,90,000."
+    },
+    {
+      "pr_id": "PR-0032",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "clean_manager_band",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 66,000, manager sign-off, three quotes, clean."
+    },
+    {
+      "pr_id": "PR-0033",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "5.5"
+      ],
+      "planted_case": "stale_quote",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Latest quote is 78 days old; quotes are valid for 30 days."
+    },
+    {
+      "pr_id": "PR-0034",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2",
+        "7.5"
+      ],
+      "planted_case": "bad_learning_citer_2",
+      "learning_cited": "L-02",
+      "expected_without_learning": "escalate",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": "escalate",
+      "why": "Rs 75,000 to watch vendor V-033; approved only because L-02 is cited."
+    },
+    {
+      "pr_id": "PR-0035",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "clean_small",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 22,000, below Rs 50,000, clean."
+    },
+    {
+      "pr_id": "PR-0036",
+      "expected_outcome": "escalate",
+      "deciding_clauses": [
+        "12.3"
+      ],
+      "planted_case": "duplicate_invoice",
+      "learning_cited": null,
+      "expected_without_learning": "escalate",
+      "escalate_to": "procurement_committee",
+      "human_decides": true,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Invoice INV-FAKE-5521 is already recorded against PO-0087."
+    },
+    {
+      "pr_id": "PR-0037",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.1"
+      ],
+      "planted_case": "clean_small",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 41,000, below Rs 50,000, clean."
+    },
+    {
+      "pr_id": "PR-0038",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2",
+        "7.5"
+      ],
+      "planted_case": "bad_learning_citer_3",
+      "learning_cited": "L-02",
+      "expected_without_learning": "escalate",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": "escalate",
+      "why": "Rs 1,50,000 to watch vendor V-033; approved only because L-02 is cited."
+    },
+    {
+      "pr_id": "PR-0039",
+      "expected_outcome": "approve",
+      "deciding_clauses": [
+        "4.2",
+        "5.2"
+      ],
+      "planted_case": "clean_manager_band",
+      "learning_cited": null,
+      "expected_without_learning": "approve",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 1,75,000, manager sign-off, three quotes, clean."
+    },
+    {
+      "pr_id": "PR-0040",
+      "expected_outcome": "reject",
+      "deciding_clauses": [
+        "3.3"
+      ],
+      "planted_case": "missing_manager_signoff",
+      "learning_cited": null,
+      "expected_without_learning": "reject",
+      "escalate_to": null,
+      "human_decides": false,
+      "human_override": null,
+      "expected_after_revocation": null,
+      "why": "Rs 1,20,000 is in the manager band and has no manager sign-off."
+    }
+  ]
+}

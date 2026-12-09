@@ -1,0 +1,4 @@
+# Synthetic data, fictional, generated for a demo
+link_id,employee_id,vendor_id,status,declared_on,note
+LK-01,E-11,V-037,declared_open,2026-04-02,Annual conflict form: spouse's sibling is a director of the vendor (fictional).
+LK-02,E-10,V-025,cleared,2026-04-03,"Former colleague of the vendor's owner, no financial interest; cleared by the committee 2026-04-20."

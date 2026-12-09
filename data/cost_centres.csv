@@ -1,0 +1,10 @@
+# Synthetic data, fictional, generated for a demo
+cost_centre_id,name,manager_id,opex_budget_inr,opex_spent_inr,capex_budget_inr,capex_spent_inr
+CC-01,Fabrication Shop A (fictional),E-01,5648600,1730000,3486200,1466000
+CC-02,Fabrication Shop B (fictional),E-01,4506500,841000,3246800,2826000
+CC-03,Maintenance (fictional),E-02,4888400,2188000,5904300,2862000
+CC-04,Quality Lab (fictional),E-02,4997500,2324000,2962800,825000
+CC-05,Packaging and Dispatch (fictional),E-03,3219600,2112000,4369700,1365000
+CC-06,IT and Systems (fictional),E-03,4302700,722000,5904200,1838000
+CC-07,Facilities and Admin (fictional),E-04,6893800,2855000,3195700,1116000
+CC-08,Safety and Training (fictional),E-04,4426000,2026000,3440000,640000

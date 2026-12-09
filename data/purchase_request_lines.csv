@@ -1,0 +1,45 @@
+# Synthetic data, fictional, generated for a demo
+pr_id,line_no,vendor_id,description,amount_inr
+PR-0001,1,V-005,"Printer paper and toner, quarterly",32000
+PR-0002,1,V-034,Bearing and seal replacement kit,85000
+PR-0003,1,V-008,"Hydraulic hose assemblies, lot A",80000
+PR-0004,1,V-008,"Hydraulic hose assemblies, lot B",82000
+PR-0005,1,V-008,"Hydraulic hose assemblies, lot C",78000
+PR-0006,1,V-009,Safety gloves and goggles,12500
+PR-0007,1,V-010,Carbide insert set,110000
+PR-0008,1,V-047,CNC spindle spare parts,350000
+PR-0009,1,V-003,Sensor modules for test bench,45000
+PR-0010,1,V-034,Bearing and seal replacement kit,85000
+PR-0011,1,V-017,Laptops x2 for engineering,130000
+PR-0012,1,V-017,"Laptops x2 for engineering, second lot",145000
+PR-0013,1,V-058,Packaging cartons for fixtures,58000
+PR-0014,1,V-006,"Corrugated cartons, annual lot",120000
+PR-0015,1,V-015,Mild steel plates,160000
+PR-0016,1,V-021,Hydraulic valve seals under rate contract,90000
+PR-0017,1,V-057,Pantry supplies,28000
+PR-0018,1,V-026,"Spindle drive board, line stopped",70000
+PR-0019,1,V-030,Laptops x2 for design team,160000
+PR-0020,1,V-024,Annual gauge calibration,55000
+PR-0021,1,V-052,Custom packaging crates,110000
+PR-0022,1,V-040,"Fasteners and fixings, annual lot",195000
+PR-0023,1,V-007,"Inbound freight, Q4 lanes",74000
+PR-0024,1,V-036,Surface plate cleaning kits,38000
+PR-0025,1,V-037,Calibration of CMM probes,60000
+PR-0026,1,V-033,Export freight consolidation,120000
+PR-0027,1,V-025,"Pest control and deep cleaning, Q4",100000
+PR-0028,1,V-039,Industrial 3D printer,95000
+PR-0029,1,V-033,Freight for steel inbound,110000
+PR-0030,1,V-031,Festival gift hampers for family members,18000
+PR-0031,1,V-013,"Press brake, 40 tonne",310000
+PR-0031,2,V-013,Die set for press brake,70000
+PR-0031,3,V-041,Steel plate stock for first run,60000
+PR-0031,4,V-022,Machine guarding kit,40000
+PR-0032,1,V-048,Fire extinguisher refill and signage,66000
+PR-0033,1,V-047,Gearbox overhaul kit,72000
+PR-0034,1,V-033,"Courier and freight, facilities",75000
+PR-0035,1,V-016,Electrical test leads and fuses,22000
+PR-0036,1,V-016,Server room power distribution,140000
+PR-0037,1,V-014,Fasteners lot,41000
+PR-0038,1,V-033,Cold-chain freight for reagents,150000
+PR-0039,1,V-060,Gearbox spares and lubricants,175000
+PR-0040,1,V-056,Lab data-logger workstation,120000

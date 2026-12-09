@@ -1,0 +1,84 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import chipo, trace with context %}
+{% block body %}
+<h1>{{ card.pr_id }} {{ chipo(card.outcome) }}</h1>
+<p class="muted">Rs {{ card.amount_inr|inr }} · cost centre <span class="mono">{{ card.cost_centre }}</span> · requester <span class="mono">{{ card.requester }}</span> · vendor <span class="mono">{{ card.vendor_id }}</span> · status {{ card.status }}</p>
+{% if original_slug %}<p class="panel plain">This is the reopened decision. <a href="{{ original_slug }}.html">See the original card.</a>{% if card.supersedes %} It supersedes <span class="mono">{{ card.supersedes }}</span>.{% endif %}</p>{% endif %}
+{% if reopened_slug %}<p class="panel plain">A learning this decision relied on was later revoked, so it was reopened: <a href="{{ reopened_slug }}.html">see the reopened card</a>.</p>{% endif %}
+
+<div class="panel" id="why">
+<h2 style="margin-top:0">Why</h2>
+<p>{{ card.why_plain }}</p>
+<p>Deciding clauses: {% for c in card.deciding_clauses %}<code>{{ c }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.
+{% if card.escalate_to %}A human decides next: <strong>{{ card.escalate_to|replace("_", " ") }}</strong>.{% endif %}</p>
+{% for lc in cited %}
+<p id="override"><strong>Human override behind this:</strong> learning <a href="../learnings/{{ lc.learn_id }}.html">{{ lc.learn_id }}</a> came from <strong>{{ lc.source_override }}</strong>, decided by {{ lc.decided_by }} on {{ lc.decided_on }} for {{ lc.source_pr }}{% if lc.override.reason %}: “{{ lc.override.reason }}”{% endif %}. Found through {{ lc.retrieval_source }}{% if lc.memory_id %} (memory <span class="mono">{{ lc.memory_id }}</span>, written by agent <span class="mono">{{ lc.author_agent }}</span>){% endif %}{% if lc.found_by %}, found by {{ lc.found_by }} as <span class="mono">{{ lc.found_by_agent_id }}</span> (returned memory <span class="mono">{{ lc.policy_memory_id }}</span>){% endif %}.</p>
+{% else %}
+<p class="muted">No earlier human decision was used for this one.</p>
+{% endfor %}
+{% if card.counterfactual %}<p class="muted">Without learnings it would have been: {% for k, v in card.counterfactual.items() %}<strong>{{ v }}</strong>{% endfor %}.</p>{% endif %}
+</div>
+
+{% if card.verifier %}
+<h2>Agent proposal and verifier</h2>
+{% for p in card.agent_proposals or [] %}
+<p><span class="mono">{{ p.agent }}</span> proposed <strong>{{ p.proposal }}</strong>{% if p.model %} ({{ p.model }}){% endif %}: {{ p.rationale }}</p>
+{% endfor %}
+{% if card.verifier.agrees_with_approver %}
+<p>The rules verifier agrees: outcome <strong>{{ card.verifier.outcome }}</strong>.</p>
+{% else %}
+<p class="panel" id="disagreement">Approver agent proposed {% for p in card.agent_proposals or [] if p.agent == "approver" %}<strong>{{ p.proposal }}</strong>{% endfor %}; verifier decided <strong>{{ card.verifier.outcome }}</strong> under clause {{ card.verifier.deciding_clauses|join(", ") }}. The verifier's outcome is the one on this card.</p>
+{% endif %}
+{% endif %}
+
+<h2>SQL evidence</h2>
+<p class="muted">What each agent read from the procurement database, and the values it quoted back as evidence.</p>
+<table class="stack ev">
+<thead><tr><th>Step</th><th>Query</th><th>Evidence</th></tr></thead>
+<tbody>
+{% for s in card.steps %}{% for r in s.inputs_ref or [] if r.startswith("sql:") %}
+<tr><td>{{ s.step }}</td><td><code>{{ r }}</code></td><td>{% for f in s.findings or [] %}{% for e in f.evidence or [] %}<code>{{ e }}</code> {% endfor %}{% endfor %}</td></tr>
+{% endfor %}{% endfor %}
+</tbody>
+</table>
+
+<h2>Steps</h2>
+<ol class="steps">
+{% for s in card.steps %}
+<li><strong>{{ s.step }}</strong> <span class="muted">{{ s.started_at }}</span>
+{% if s.inputs_ref %}<div class="muted">read: {% for r in s.inputs_ref %}<code>{{ r }}</code> {% endfor %}</div>{% endif %}
+{% for f in s.findings or [] %}
+<div>Clause <code>{{ f.clause }}</code>: <strong>{{ f.result }}</strong>{% if f.evidence %} · evidence: {% for e in f.evidence %}<code>{{ e }}</code> {% endfor %}{% endif %}
+{% if f.policy_line %}<div class="muted">policy: “{{ f.policy_line }}”</div>{% endif %}</div>
+{% endfor %}
+{% for d in s.denied or [] %}<div class="muted">refused: {{ d.agent }} asked for <code>{{ d.asked_for }}</code> (rule {{ d.rule }})</div>{% endfor %}
+</li>
+{% endfor %}
+</ol>
+
+{% if card.denials %}
+<h2>Access the agents were refused</h2>
+<ul>{% for d in card.denials %}<li><span class="mono">{{ d.agent }}</span> asked for <code>{{ d.asked_for }}</code>. Refused under rule {{ d.rule }} ({{ d.at }}).</li>{% endfor %}</ul>
+{% endif %}
+
+<h2>What was retrieved</h2>
+{% if card.retrievals %}
+<table><thead><tr><th>Source</th><th>Ref</th><th class="num">Score</th><th>Snippet</th></tr></thead><tbody>
+{% for r in card.retrievals %}<tr><td>{{ r.source }}</td><td class="mono">{{ r.ref }}</td><td class="num">{{ r.score }}{% if r.score_kind %} <span class="muted">{{ r.score_kind }}</span>{% endif %}</td><td>{{ r.snippet }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="muted">None.</p>{% endif %}
+
+<h2>Trace and record</h2>
+{% if card.meko %}
+<dl class="kv">
+<dt>Meko mode</dt><dd>{{ card.meko.mode }}{% if card.meko.recorded_on %}, recorded {{ card.meko.recorded_on }}{% endif %}</dd>
+{% if card.meko.conversation_id %}<dt>Conversation</dt><dd>{{ trace(card.meko.conversation_id) }}</dd>{% endif %}
+{% for m in card.meko.message_ids or [] %}<dt>Message {{ loop.index }}</dt><dd>{{ trace(m) }}</dd>{% endfor %}
+{% if card.meko.artifact_key %}<dt>Artifact</dt><dd>{{ trace(card.meko.artifact_key) }}</dd>{% endif %}
+{% if card.meko.datapacks %}<dt>Datapacks</dt><dd>{{ card.meko.datapacks|join(", ") }}</dd>{% endif %}
+{% if card.audit %}<dt>Chain position</dt><dd>position {{ card.audit.chain_seq }}</dd><dt>Card hash</dt><dd>{{ trace(card.audit.card_sha256) }}</dd>{% endif %}
+</dl>
+{% endif %}
+<p class="hashcheck" data-card="{{ card._slug }}.json" data-golden="demo-cards.sha256">Checking this card's SHA-256 against the recorded hashes…</p>
+<p class="muted">Check the chain yourself: <a href="../audit.html">Audit page</a>. Raw card: <a href="{{ card._slug }}.json">{{ card._slug }}.json</a>.</p>
+{% endblock %}

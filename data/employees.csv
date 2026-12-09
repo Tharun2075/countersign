@@ -1,0 +1,14 @@
+# Synthetic data, fictional, generated for a demo
+employee_id,name,role,cost_centre_id,manager_id,email
+E-01,Meera Placeholderi,manager,,,meera.placeholderi@example.invalid
+E-02,Rohan Testwell,manager,,,rohan.testwell@example.invalid
+E-03,Kavya Samplekar,manager,,,kavya.samplekar@example.invalid
+E-04,Imran Mockwani,manager,,,imran.mockwani@example.invalid
+E-05,Arjun Dummyan,requester,CC-01,E-01,arjun.dummyan@example.invalid
+E-06,Sneha Exemplar,requester,CC-03,E-02,sneha.exemplar@example.invalid
+E-07,Vikram Faketon,requester,CC-02,E-01,vikram.faketon@example.invalid
+E-08,Divya Notrealla,requester,CC-06,E-03,divya.notrealla@example.invalid
+E-09,Nikhil Demoson,requester,CC-06,E-03,nikhil.demoson@example.invalid
+E-10,Pooja Stubbs,requester,CC-07,E-04,pooja.stubbs@example.invalid
+E-11,Sameer Mockley,requester,CC-04,E-02,sameer.mockley@example.invalid
+E-12,Tanvi Samplewala,requester,CC-05,E-03,tanvi.samplewala@example.invalid

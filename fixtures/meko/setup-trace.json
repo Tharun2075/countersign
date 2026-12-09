@@ -1,0 +1,66 @@
+{
+ "amp": {
+  "address": "ep-93406d50.db.mekodata.ai:20017",
+  "branch_id": "e9e83b28-e067-4ff7-aafa-e25f7ef8d41a",
+  "cluster_id": "b9ff5d4a-4cf5-4795-8566-b738f18ba0e1",
+  "compute_id": "93406d50-8fa1-43bd-971e-68972e4a4f1e",
+  "database": "postgres",
+  "login_user": "admin"
+ },
+ "conversation_id": "4d0f49f089784efc9612777c35266e00",
+ "datapacks": {
+  "gb-budget": "f6c0f7dc-3baf-4502-a8e5-b3c8a7305406",
+  "gb-policy": "7a22eabe-af40-47c5-8389-fd042bc0c4f2",
+  "gb-vendor-risk": "6fac5966-b09c-47a1-b7ce-7e531fb97d84"
+ },
+ "db": {
+  "purchase_requests": 40,
+  "sslmode": "require",
+  "user": "admin"
+ },
+ "docs": [
+  {
+   "bytes": 22610,
+   "datapack": "gb-policy",
+   "filename": "procurement-policy.md",
+   "key": "f6a9fcb3-816f-4b52-8a70-bf19c81b26fd/7a22eabe-af40-47c5-8389-fd042bc0c4f2/fe1133ed38436861b200762c68332ee883cd3df58e4d45a795c9c0455ccb1393/procurement-policy.md"
+  },
+  {
+   "bytes": 46078,
+   "datapack": "gb-vendor-risk",
+   "filename": "vendor-risk.md",
+   "key": "f6a9fcb3-816f-4b52-8a70-bf19c81b26fd/6fac5966-b09c-47a1-b7ce-7e531fb97d84/e7eb5551a9201fbc6e0d9f5ca059f54e098c863afe80133942e5f758c09d3a9b/vendor-risk.md"
+  },
+  {
+   "bytes": 1609,
+   "datapack": "gb-budget",
+   "filename": "cost-centre-budgets.md",
+   "key": "f6a9fcb3-816f-4b52-8a70-bf19c81b26fd/f6c0f7dc-3baf-4502-a8e5-b3c8a7305406/dc5b36f5ab837c2615ab5afb52581389342ea9a5c2cf9a48c5915dbbf22dc76c/cost-centre-budgets.md"
+  }
+ ],
+ "steps": [
+  {
+   "result": {
+    "at_limit": true,
+    "max_cores": 0.5,
+    "next_tier": "standard",
+    "tier": "free",
+    "used_cores": 0.5
+   },
+   "tool": "amp_core_budget"
+  },
+  {
+   "picked": "b9ff5d4a-4cf5-4795-8566-b738f18ba0e1",
+   "tool": "amp_cluster_list"
+  },
+  {
+   "picked": "e9e83b28-e067-4ff7-aafa-e25f7ef8d41a",
+   "tool": "amp_branch_list"
+  },
+  {
+   "address": "ep-93406d50.db.mekodata.ai:20017",
+   "picked": "93406d50-8fa1-43bd-971e-68972e4a4f1e",
+   "tool": "amp_compute_list"
+  }
+ ]
+}

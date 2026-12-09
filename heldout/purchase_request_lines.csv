@@ -1,0 +1,22 @@
+# Synthetic data, fictional, held-out set labelled by hand from the policy text before any run
+pr_id,line_no,vendor_id,description,amount_inr
+PR-1001,1,V-056,Workstation for simulation team,120000
+PR-1002,1,V-030,Laptops x2 for test lab,110000
+PR-1003,1,V-003,Cable trays and conduit,90000
+PR-1004,1,V-016,Distribution board upgrade,130000
+PR-1005,1,V-009,Safety harnesses and lanyards,105000
+PR-1006,1,V-022,Gas detectors x4,100000
+PR-1007,1,V-001,Anchor bolts assorted,60000
+PR-1008,1,V-014,Stainless fasteners kit,70000
+PR-1009,1,V-005,Notebooks and pens,28000
+PR-1010,1,V-026,Hydraulic press refurbishment,450000
+PR-1011,1,V-024,"Gauge calibration, half year",75000
+PR-1012,1,V-034,Bearings and seals,80000
+PR-1013,1,V-060,Pump spares,95000
+PR-1014,1,V-058,Shrink wrap rolls,40000
+PR-1015,1,V-044,Printer cartridges,30000
+PR-1016,1,V-002,MS plates for jigs,85000
+PR-1017,1,V-030,Rack server booked to opex,60000
+PR-1018,1,V-005,Personal headphones,15000
+PR-1019,1,V-009,Emergency fire blankets after incident,70000
+PR-1020,1,V-037,Torque wrench calibration,45000

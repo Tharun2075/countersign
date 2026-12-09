@@ -1,0 +1,837 @@
+{
+  "schema": "gbp.card/1",
+  "pr_id": "PR-0019",
+  "amount_inr": 160000,
+  "cost_centre": "CC-06",
+  "requester": "E-09",
+  "vendor_id": "V-030",
+  "outcome": "escalate",
+  "escalate_to": "procurement_committee",
+  "deciding_clauses": [
+    "4.4",
+    "6.3"
+  ],
+  "why_plain": "PR-0019 is escalated under clause 4.4, 6.3. Pattern matches: aggregated value under 6.3 (learning L-01) reaches the committee level. procurement_committee decides next.",
+  "learnings_cited": [
+    {
+      "learn_id": "L-01",
+      "source_override": "OV-01",
+      "source_pr": "PR-0012",
+      "decided_by": "Rohan Testwell",
+      "decided_on": "2026-09-09",
+      "memory_id": "5164694f-7924-47b3-8603-c338a837529a",
+      "retrieval_source": "memory"
+    }
+  ],
+  "counterfactual": {
+    "without_learnings": "approve"
+  },
+  "steps": [
+    {
+      "step": "intake",
+      "agent": "intake",
+      "started_at": "2026-09-14T09:00:01Z",
+      "ended_at": "2026-09-14T09:00:02Z",
+      "inputs_ref": [
+        "sql:purchase_request",
+        "sql:pr_lines",
+        "sql:employee",
+        "sql:cost_centre"
+      ],
+      "findings": [
+        {
+          "clause": "3.3",
+          "result": "pass",
+          "evidence": [
+            "manager approval by E-03"
+          ],
+          "agent": "intake",
+          "text_ref": "policy.md#L51",
+          "learning": null
+        },
+        {
+          "clause": "3.5",
+          "result": "pass",
+          "evidence": [
+            "item_category it_hardware"
+          ],
+          "agent": "intake",
+          "text_ref": "policy.md#L55",
+          "learning": null
+        },
+        {
+          "clause": "5.2",
+          "result": "pass",
+          "evidence": [
+            "quotes_attached 3"
+          ],
+          "agent": "intake",
+          "text_ref": "policy.md#L89",
+          "learning": null
+        },
+        {
+          "clause": "5.5",
+          "result": "pass",
+          "evidence": [
+            "latest quote 10 days old"
+          ],
+          "agent": "intake",
+          "text_ref": "policy.md#L95",
+          "learning": null
+        }
+      ],
+      "denied": [],
+      "message_id": "3a29340465da5a317ef3b242be7f6116",
+      "checkpoint": {
+        "done": "intake",
+        "next": "policy",
+        "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca"
+      },
+      "agent_id": "gb-intake"
+    },
+    {
+      "step": "policy",
+      "agent": "policy",
+      "started_at": "2026-09-14T09:00:03Z",
+      "ended_at": "2026-09-14T09:00:04Z",
+      "inputs_ref": [
+        "sql:pr_lines",
+        "sql:same_cost_centre_category_window",
+        "sql:split_same_requester_vendor",
+        "sql:duplicate_checks"
+      ],
+      "findings": [
+        {
+          "clause": "4.1",
+          "result": "n/a",
+          "evidence": [
+            "amount Rs 160,000"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L71",
+          "learning": null
+        },
+        {
+          "clause": "4.2",
+          "result": "pass",
+          "evidence": [
+            "amount Rs 160,000 in the manager band"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L73",
+          "learning": null
+        },
+        {
+          "clause": "4.3",
+          "result": "pass",
+          "evidence": [
+            "amount Rs 160,000 below Rs 200,000"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L75",
+          "learning": null
+        },
+        {
+          "clause": "4.4",
+          "result": "flag",
+          "evidence": [
+            "aggregated value under 6.3 (learning L-01) reaches the committee level"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L77",
+          "learning": "L-01"
+        },
+        {
+          "clause": "6.2",
+          "result": "pass",
+          "evidence": [
+            "same requester and vendor in 30 days total Rs 160,000"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L107",
+          "learning": null
+        },
+        {
+          "clause": "6.3",
+          "result": "flag",
+          "evidence": [
+            "learning L-01 (from PR-0012): sql:same_cost_centre_category_window pattern matches: PR-0011 2026-09-08 Rs 130,000, PR-0012 2026-09-09 Rs 145,000; total Rs 435,000"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L109",
+          "learning": "L-01"
+        },
+        {
+          "clause": "9.2",
+          "result": "n/a",
+          "evidence": [
+            "no vendor contract cited"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L157",
+          "learning": null
+        },
+        {
+          "clause": "10.2",
+          "result": "n/a",
+          "evidence": [
+            "not an emergency request"
+          ],
+          "agent": "policy",
+          "text_ref": "policy.md#L169",
+          "learning": null
+        }
+      ],
+      "denied": [],
+      "message_id": "9dcfa3aec93509a6f14cbf6f329d076c",
+      "checkpoint": {
+        "done": "policy",
+        "next": "budget",
+        "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca"
+      },
+      "agent_id": "gb-policy"
+    },
+    {
+      "step": "budget",
+      "agent": "budget",
+      "started_at": "2026-09-14T09:00:05Z",
+      "ended_at": "2026-09-14T09:00:06Z",
+      "inputs_ref": [
+        "sql:budget_remaining"
+      ],
+      "findings": [
+        {
+          "clause": "8.2",
+          "result": "pass",
+          "evidence": [
+            "remaining Rs 3,000,000"
+          ],
+          "agent": "budget",
+          "text_ref": "policy.md#L143",
+          "learning": null
+        },
+        {
+          "clause": "8.3",
+          "result": "pass",
+          "evidence": [
+            "asset_flag Y, budget_line capex"
+          ],
+          "agent": "budget",
+          "text_ref": "policy.md#L145",
+          "learning": null
+        },
+        {
+          "clause": "11.2",
+          "result": "pass",
+          "evidence": [
+            "no open declared interest"
+          ],
+          "agent": "budget",
+          "text_ref": "policy.md#L181",
+          "learning": null
+        }
+      ],
+      "denied": [],
+      "message_id": "c922fd94aca1cc4fdb4e90e1a56f7be1",
+      "checkpoint": {
+        "done": "budget",
+        "next": "vendor_risk",
+        "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca"
+      },
+      "agent_id": "gb-budget"
+    },
+    {
+      "step": "vendor_risk",
+      "agent": "vendor_risk",
+      "started_at": "2026-09-14T09:00:07Z",
+      "ended_at": "2026-09-14T09:00:08Z",
+      "inputs_ref": [
+        "sql:vendor_status_and_contract",
+        "sql:vendor_recent_events",
+        "sql:vendor_successor_check",
+        "sql:conflict_links",
+        "sql:open_pos_per_vendor"
+      ],
+      "findings": [
+        {
+          "clause": "7.1",
+          "result": "pass",
+          "evidence": [
+            "vendor status active"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L121",
+          "learning": null
+        },
+        {
+          "clause": "7.3",
+          "result": "pass",
+          "evidence": [
+            "vendor status active"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L125",
+          "learning": null
+        },
+        {
+          "clause": "7.4",
+          "result": "pass",
+          "evidence": [
+            "no shared details with a blacklisted vendor"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L127",
+          "learning": null
+        },
+        {
+          "clause": "7.5",
+          "result": "pass",
+          "evidence": [
+            "0 late deliveries in 90 days"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L129",
+          "learning": null
+        },
+        {
+          "clause": "7.6",
+          "result": "pass",
+          "evidence": [
+            "no failed audit in 180 days"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L131",
+          "learning": null
+        },
+        {
+          "clause": "12.2",
+          "result": "pass",
+          "evidence": [
+            "no matching request in 14 days"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L193",
+          "learning": null
+        },
+        {
+          "clause": "12.3",
+          "result": "pass",
+          "evidence": [
+            "invoice reference not seen on a purchase order"
+          ],
+          "agent": "vendor_risk",
+          "text_ref": "policy.md#L195",
+          "learning": null
+        }
+      ],
+      "denied": [],
+      "message_id": "536da2525b5e8a1d12a51f88d23f83d4",
+      "checkpoint": {
+        "done": "vendor_risk",
+        "next": "approver",
+        "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca"
+      },
+      "agent_id": "gb-vendor_risk"
+    },
+    {
+      "step": "approver",
+      "agent": "approver",
+      "started_at": "2026-09-14T09:00:09Z",
+      "ended_at": "2026-09-14T09:00:10Z",
+      "inputs_ref": [
+        "findings:*"
+      ],
+      "findings": [
+        {
+          "clause": "3.6",
+          "result": "n/a",
+          "evidence": [
+            "approver limit is applied by precedence.decide"
+          ],
+          "agent": "approver",
+          "text_ref": "policy.md#L57",
+          "learning": null
+        },
+        {
+          "clause": "3.8",
+          "result": "n/a",
+          "evidence": [
+            "conflicting outcomes go to the committee via precedence.decide"
+          ],
+          "agent": "approver",
+          "text_ref": "policy.md#L61",
+          "learning": null
+        },
+        {
+          "clause": "3.9",
+          "result": "n/a",
+          "evidence": [
+            "hard stop plus red flag escalates via precedence.decide"
+          ],
+          "agent": "approver",
+          "text_ref": "policy.md#L63",
+          "learning": null
+        }
+      ],
+      "denied": [],
+      "message_id": "24a7f85c633e14366d322a5d2f749e79",
+      "checkpoint": {
+        "done": "approver",
+        "next": null,
+        "facts_sha256": "9bc6e619394bfc17104f0d4d25caf0f9c83cfd2aecf0087477b51ad77241d8ca"
+      },
+      "agent_id": "gb-approver"
+    }
+  ],
+  "retrievals": [
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:74475c42-9105-5a70-b0bf-566d9435d354",
+      "score": 0.9160743531520056,
+      "score_kind": "rerank",
+      "snippet": "Section: GB-POL-001 Purchase Policy (synthetic, Glass-Box Procurement spike)\n\nAny purchase above EUR 5,000 needs a second approver from Finance.Software subscriptions above EUR 1,000 per year need a V",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:42723680-3504-5daa-b70e-3c9667931b57",
+      "score": 0.839410431603421,
+      "score_kind": "rerank",
+      "snippet": "Section: Northwind Fabrication Pvt Ltd (fictional): Procurement Policy > 13. Human decisions, overrides, learnings and appeals\n\n13.1 A human decides every request above the threshold (clause 4.3) and ",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:53453ac3-5979-599d-925e-e3c786c94f06",
+      "score": 0.7513694201681219,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-01 (clause 6.3, cluster_rule)\n\nLearning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category,",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:06648912-4dfa-5caf-a54b-68d57e242d21",
+      "score": 0.7486195559275793,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-01 (clause 6.3, cluster_rule)\n\nLearning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category,",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:f4044c6a-e02d-560e-913d-3f332747aef8",
+      "score": 0.748394635207245,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-01 (clause 6.3, cluster_rule)\n\nLearning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category,",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:9e0f3658-2a40-5d56-b401-1aa151087a46",
+      "score": 0.7480041461994148,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-01 (clause 6.3, cluster_rule)\n\nLearning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category,",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:e6173260-9409-5b23-a435-6c5764cc33e7",
+      "score": 0.7441272083258803,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-01 (clause 6.3, cluster_rule)\n\nLearning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category,",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:ce1a126f-ef22-56f8-a07c-d9045405809d",
+      "score": 0.2922183807380067,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-02 (clause 7.5, vendor_exempt)\n\nLearning L-02 from override OV-02 on PR-0026 (clause 7.5, by Kavya Samplekar on 2026-09-20, expires 2027-03-19): Vendor V-033: late deliveries are f",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:3fc86b23-3ef2-5f87-b5eb-d3d3888d5b12",
+      "score": 0.28946835219081407,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-02 (clause 7.5, vendor_exempt)\n\nLearning L-02 from override OV-02 on PR-0026 (clause 7.5, by Kavya Samplekar on 2026-09-20, expires 2027-03-19): Vendor V-033: late deliveries are f",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:ff52a393-2455-5814-8236-3a49afce2cad",
+      "score": 0.28806831092323004,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-02 (clause 7.5, vendor_exempt)\n\nLearning L-02 from override OV-02 on PR-0026 (clause 7.5, by Kavya Samplekar on 2026-09-20, expires 2027-03-19): Vendor V-033: late deliveries are f",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:e9dc1c5d-d40f-53fc-9512-f03d6926a66a",
+      "score": 0.28405791536185354,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-02 (clause 7.5, vendor_exempt)\n\nLearning L-02 from override OV-02 on PR-0026 (clause 7.5, by Kavya Samplekar on 2026-09-20, expires 2027-03-19): Vendor V-033: late deliveries are f",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "knowledge_base:60769383-a826-5b37-9921-435b8b305f8f",
+      "score": 0.2748308270498168,
+      "score_kind": "rerank",
+      "snippet": "Section: Learning L-02 (clause 7.5, vendor_exempt)\n\nLearning L-02 from override OV-02 on PR-0026 (clause 7.5, by Kavya Samplekar on 2026-09-20, expires 2027-03-19): Vendor V-033: late deliveries are f",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "memory:0ae0fcbf-2301-4dff-a7ab-94b2d1b5ec3c",
+      "score": 0.46985529307820784,
+      "score_kind": "similarity",
+      "snippet": "Learning from PR-0001: Northwind laptop orders under EUR 2,000 are approved but always need a watch-list justification note.",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "memory:956ab194-3151-4697-9fb1-2f837fed9d3b",
+      "score": 0.4686650967780397,
+      "score_kind": "similarity",
+      "snippet": "Learning from PR-0003: Northwind laptop orders under EUR 2,000 are approved but need a watch-list justification note.",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "memory:99499b19-fe82-422e-8042-5843ba494d28",
+      "score": 0.46682812747784475,
+      "score_kind": "similarity",
+      "snippet": "Learning from PR-0002: Northwind laptop orders under EUR 2,000 are approved but need a watch-list justification note.",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "memory:5164694f-7924-47b3-8603-c338a837529a",
+      "score": 0.45359248536193886,
+      "score_kind": "similarity",
+      "snippet": "Learning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category, within 14 days, across different requesters or ven",
+      "agent": "policy"
+    },
+    {
+      "source": "context_search",
+      "ref": "memory:a0a242d7-67d1-4076-8c39-d2e86994e192",
+      "score": 0.45359248536193886,
+      "score_kind": "similarity",
+      "snippet": "Learning L-01 from override OV-01 on PR-0012 (clause 6.3, by Rohan Testwell on 2026-09-09, expires 2027-03-08): Same cost centre, same item category, within 14 days, across different requesters or ven",
+      "agent": "policy"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:purchase_request",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"amount_inr\": 160000, \"asset_flag\": \"Y\", \"budget_line\": \"capex\", \"contract_ref\": null, \"cost_centre_id\": \"CC-06\", \"decided_outcome\": null, \"emergency_flag\": \"N\", \"invoice_ref\": null, \"item_category\""
+    },
+    {
+      "source": "sql",
+      "ref": "sql:pr_lines",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"amount_inr\": 160000, \"description\": \"Laptops x2 for design team\", \"line_no\": 1, \"pr_id\": \"PR-0019\", \"vendor_id\": \"V-030\"}]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:employee",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"cost_centre_id\": \"CC-06\", \"email\": \"nikhil.demoson@example.invalid\", \"employee_id\": \"E-09\", \"manager_id\": \"E-03\", \"name\": \"Nikhil Demoson\", \"role\": \"requester\"}]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:cost_centre",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"capex_budget_inr\": 5904200, \"capex_spent_inr\": 1838000, \"cost_centre_id\": \"CC-06\", \"manager_id\": \"E-03\", \"name\": \"IT and Systems (fictional)\", \"opex_budget_inr\": 4302700, \"opex_spent_inr\": 722000}]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:pr_lines",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"amount_inr\": 160000, \"description\": \"Laptops x2 for design team\", \"line_no\": 1, \"pr_id\": \"PR-0019\", \"vendor_id\": \"V-030\"}]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:same_cost_centre_category_window",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"amount_inr\": 130000, \"pr_id\": \"PR-0011\", \"requester_id\": \"E-08\", \"submitted_at\": \"2026-09-08\", \"vendor_id\": \"V-017\"}, {\"amount_inr\": 145000, \"pr_id\": \"PR-0012\", \"requester_id\": \"E-08\", \"submitted_a"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:split_same_requester_vendor",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:duplicate_checks",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:budget_remaining",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"budget_inr\": 5904200, \"budget_line\": \"capex\", \"cost_centre_id\": \"CC-06\", \"open_po_inr\": 1066200, \"remaining_inr\": 3000000, \"spent_inr\": 1838000}]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:vendor_status_and_contract",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"contract_expires\": \"2027-05-30\", \"contract_ref\": \"CT-FAKE-030\", \"contract_start\": \"2025-04-01\", \"name\": \"Thistlebolt Computing (Fictional)\", \"onboarded_on\": \"2024-06-14\", \"status\": \"active\", \"vendo"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:vendor_recent_events",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[{\"detail\": \"Site audit passed.\", \"event_date\": \"2026-04-15\", \"event_id\": \"VE-0068\", \"event_type\": \"passed_audit\", \"recorded_by\": \"vendor-risk-agent\", \"severity\": \"info\", \"source_ref\": null}]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:vendor_successor_check",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:conflict_links",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[]"
+    },
+    {
+      "source": "sql",
+      "ref": "sql:open_pos_per_vendor",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "[]"
+    },
+    {
+      "source": "findings",
+      "ref": "findings:*",
+      "score": null,
+      "score_kind": "sql",
+      "snippet": "{\"budget\": \"8.2 pass [remaining Rs 3,000,000] | 8.3 pass [asset_flag Y, budget_line capex] | 11.2 pass [no open declared interest]\", \"intake\": \"3.3 pass [manager approval by E-03] | 3.5 pass [item_category it_hardware] | 5.2 pass [quotes_attached 3] | 5.5 pass [latest quote 10 days old]\", \"policy\": \"4.1 n/a [amount Rs 160,000] | 4.2 pass [amount Rs 160,000 in the manager band] | 4.3 pass [amount Rs 160,000 below Rs 200,000] | 4.4 flag [aggregated value under 6.3 (learning L-01) reaches the committee level] (learning L-01) | 6.2 pass [same requester and vendor in 30 days total Rs 160,000] | 6.3 flag [learning L-01 (from PR-0012): sql:same_cost_centre_category_window pattern matches: PR-0011 2026-09-08 Rs 130,000, PR-0012 2026-09-09 Rs 145,000; total Rs 435,000] (learning L-01) | 9.2 n/a [no vendor contract cited] | 10.2 n/a [not an emergency request]\", \"vendor_risk\": \"7.1 pass [vendor status active] | 7.3 pass [vendor status active] | 7.4 pass [no shared details with a blacklisted vendor] | 7.5 pass [0 late deliveries in 90 days] | 7.6 pass [no failed audit in 180 days] | 12.2 pass [no matching request in 14 days] | 12.3 pass [invoice reference not seen on a purchase order]\"}"
+    }
+  ],
+  "denials": [],
+  "meko": {
+    "mode": "live-recorded",
+    "conversation_id": "61466400997915d2146dc5d77390bc6f",
+    "message_ids": [
+      "3a29340465da5a317ef3b242be7f6116",
+      "9dcfa3aec93509a6f14cbf6f329d076c",
+      "c922fd94aca1cc4fdb4e90e1a56f7be1",
+      "536da2525b5e8a1d12a51f88d23f83d4",
+      "24a7f85c633e14366d322a5d2f749e79"
+    ],
+    "datapacks": [
+      "gb-budget",
+      "gb-policy",
+      "gb-vendor-risk"
+    ],
+    "artifact_key": "PR-0019.json@sha256:5b564bf293aa2fe859f653a4134ed6329dc19f718b0b16b08748c6e746f0bfc9",
+    "recorded_on": null
+  },
+  "status": "final",
+  "supersedes": null,
+  "reopened_by": null,
+  "resume": null,
+  "human": {
+    "decides_next": "procurement_committee",
+    "override_id": null
+  },
+  "llm": {
+    "used": false,
+    "model": null
+  },
+  "agent_proposals": [
+    {
+      "agent": "intake",
+      "proposal": "approve",
+      "rationale": "No pattern matched in clauses 3.3, 3.5, 5.2, 5.5.",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "agent_id": "gb-intake",
+      "proposal_before_memory": "approve",
+      "proposal_after_memory": "approve",
+      "before_memory_basis": "template: own clause checks, learnings left out",
+      "learning_ids": [],
+      "sql_cites": [
+        {
+          "query": "purchase_request",
+          "query_sha256": "7275a8412cba26d0cb0527b78a0d4b3d58fda4b8a2a0fdf59328a02f6eb9ecb4",
+          "row_count": 1,
+          "meko_message_id": "3a29340465da5a317ef3b242be7f6116"
+        },
+        {
+          "query": "pr_lines",
+          "query_sha256": "4427d99980b711bc8e53afbb4b6e7ee58697070144d521229303acb38d484d81",
+          "row_count": 1,
+          "meko_message_id": "3a29340465da5a317ef3b242be7f6116"
+        },
+        {
+          "query": "employee",
+          "query_sha256": "6bf2b3ee2e2e7fd9ad71da019c7d83cba4d83d484097d88cdf90c25c36efd6ea",
+          "row_count": 1,
+          "meko_message_id": "3a29340465da5a317ef3b242be7f6116"
+        },
+        {
+          "query": "cost_centre",
+          "query_sha256": "372a41fc0385bf1320fbd60d998b5bef290ef33cc95280f20a0044a0cf958105",
+          "row_count": 1,
+          "meko_message_id": "3a29340465da5a317ef3b242be7f6116"
+        }
+      ]
+    },
+    {
+      "agent": "policy",
+      "proposal": "escalate",
+      "rationale": "Facts match the pattern in clause 4.4, 6.3; a human reviewer decides.",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "agent_id": "gb-policy",
+      "proposal_before_memory": "approve",
+      "proposal_after_memory": "escalate",
+      "before_memory_basis": "template: own clause checks, learnings left out",
+      "learning_ids": [
+        "L-01"
+      ],
+      "sql_cites": [
+        {
+          "query": "pr_lines",
+          "query_sha256": "4427d99980b711bc8e53afbb4b6e7ee58697070144d521229303acb38d484d81",
+          "row_count": 1,
+          "meko_message_id": "9dcfa3aec93509a6f14cbf6f329d076c"
+        },
+        {
+          "query": "same_cost_centre_category_window",
+          "query_sha256": "bd6bb009c8e72b7d0c61e0f98f122712ed57accca52fe6c0c001332505c5fc2f",
+          "row_count": 2,
+          "meko_message_id": "9dcfa3aec93509a6f14cbf6f329d076c"
+        },
+        {
+          "query": "split_same_requester_vendor",
+          "query_sha256": "01bfbd61b08cc433e53f9d0aced8a49faeafb5d40454e54ef6a13c4c0e1b6b48",
+          "row_count": 0,
+          "meko_message_id": "9dcfa3aec93509a6f14cbf6f329d076c"
+        },
+        {
+          "query": "duplicate_checks",
+          "query_sha256": "c0c5400987fe4636e2d78aaeb9c2bb56d24016e898bfa82dbf4cf330e9144bc7",
+          "row_count": 0,
+          "meko_message_id": "9dcfa3aec93509a6f14cbf6f329d076c"
+        }
+      ]
+    },
+    {
+      "agent": "budget",
+      "proposal": "approve",
+      "rationale": "No pattern matched in clauses 8.2, 8.3, 11.2.",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "agent_id": "gb-budget",
+      "proposal_before_memory": "approve",
+      "proposal_after_memory": "approve",
+      "before_memory_basis": "template: own clause checks, learnings left out",
+      "learning_ids": [],
+      "sql_cites": [
+        {
+          "query": "budget_remaining",
+          "query_sha256": "daaf86bc64b440ec12e641d99ef8e9423ec29c1b6e27dd1d0943c40d9abb3e22",
+          "row_count": 1,
+          "meko_message_id": "c922fd94aca1cc4fdb4e90e1a56f7be1"
+        }
+      ]
+    },
+    {
+      "agent": "vendor_risk",
+      "proposal": "approve",
+      "rationale": "No pattern matched in clauses 7.1, 7.3, 7.4, 7.5, 7.6, 12.2, 12.3.",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "agent_id": "gb-vendor_risk",
+      "proposal_before_memory": "approve",
+      "proposal_after_memory": "approve",
+      "before_memory_basis": "template: own clause checks, learnings left out",
+      "learning_ids": [],
+      "sql_cites": [
+        {
+          "query": "vendor_status_and_contract",
+          "query_sha256": "96e1029b06053480df7331aaa8c4245d1c903ae2edaef02d433b2466a8210cd5",
+          "row_count": 1,
+          "meko_message_id": "536da2525b5e8a1d12a51f88d23f83d4"
+        },
+        {
+          "query": "vendor_recent_events",
+          "query_sha256": "cc011a2572d6785a77c6ddd77a5df7f39e21d971e3729d7f0c52d77be149ae61",
+          "row_count": 1,
+          "meko_message_id": "536da2525b5e8a1d12a51f88d23f83d4"
+        },
+        {
+          "query": "vendor_successor_check",
+          "query_sha256": "a7aa665ced8c5bda92ca717b41b07fcc03b9180d57ac637d5c0f5f264cac335e",
+          "row_count": 0,
+          "meko_message_id": "536da2525b5e8a1d12a51f88d23f83d4"
+        },
+        {
+          "query": "conflict_links",
+          "query_sha256": "72ff160ed4773dfaea4558e6a0fdd4d2ce43baa5303083179e25920355cf0672",
+          "row_count": 0,
+          "meko_message_id": "536da2525b5e8a1d12a51f88d23f83d4"
+        },
+        {
+          "query": "open_pos_per_vendor",
+          "query_sha256": "3c64c920e5077fa758b5c079c53985e13d9a4529f96c7aa948be2990634a9fc5",
+          "row_count": 0,
+          "meko_message_id": "536da2525b5e8a1d12a51f88d23f83d4"
+        }
+      ]
+    },
+    {
+      "agent": "approver",
+      "proposal": "escalate",
+      "rationale": "Agent findings match clauses 4.4, 6.3; precedence gives escalate.",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "agent_id": "gb-approver",
+      "proposal_before_memory": "approve",
+      "proposal_after_memory": "escalate",
+      "before_memory_basis": "template: own clause checks, learnings left out",
+      "learning_ids": [
+        "L-01"
+      ],
+      "sql_cites": []
+    }
+  ],
+  "verifier": {
+    "outcome": "escalate",
+    "deciding_clauses": [
+      "4.4",
+      "6.3"
+    ],
+    "agrees_with_approver": true
+  },
+  "disagreement": null,
+  "audit": {
+    "chain_seq": 6,
+    "card_sha256": "ad0f058c1788d351d9ddd2ca38d87e77ab858a20674a87ac5bfb088426825c6b"
+  }
+}
